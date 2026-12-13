@@ -1,2 +1,2 @@
-// Адрес веб-приложения Google Apps Script (см. apps-script/README.md). Пока пусто — анкета показывает «скоро заработает».
-export const FORM_ENDPOINT = '';
+// Адрес веб-приложения Google Apps Script (см. apps-script/README.md); ответы пишутся в таблицу Елены.
+export const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzN0I8d3KoWgKvInRRDmOTE59gmUuQORut3VzUnh5iRC3dp9UqbCaad5bsB3EHegKPjQA/exec';
