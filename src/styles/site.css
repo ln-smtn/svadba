@@ -1,148 +1,500 @@
-/* Hallmark · shape: invitation card on forest ground · genre: editorial · theme: custom · job: attend · idea: "the site is the paper invitation itself, laid on the olive velvet of the hall" · vibe: "forest evening, velvet, heavy paper, quiet"
- * paper: oklch(95% 0.022 78) · accent: oklch(36% 0.091 12) · display: Old Standard TT · body: Golos Text · hero: an arched cream card on deep olive, names large, date and place, one answer button · nav: none · footer: tbd · imagery: none · signature: the arched invitation card echoing the curved decor backdrop
- * axes: dark/roman-serif/chromatic-burgundy · posture: committed (forest field) · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P3 H3 E3 S2 R3 V3 · weakest: S, a centred card is close to a default; the arch and the inner rose frame make it this couple's */
-/* waive 65: the couple asked in their own words for beige heavy paper and a large serif; the paper sits on olive, not on its own */
+/* Hallmark · shape: photo-led invitation scroll · genre: editorial · theme: custom · job: attend · idea: "an invitation you read like a letter, opened by your own photograph at the lake" · vibe: "milky paper, olive ink, thin serif, summer"
+ * paper: oklch(96.5% 0.016 80) · accent: oklch(36% 0.091 12) · display: Cormorant Garamond 300 · body: Golos Text · hero: full-bleed couple photo, names in thin caps over a soft shade · nav: none · footer: sunset photo with the organiser's contact · imagery: the couple's own photographs, one venue photo credited · signature: the lake photograph with the ring, names set thin across it
+ * axes: light/high-contrast-serif/chromatic-burgundy · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P3 H4 E3 S3 R3 V3 · weakest: S, a long single column; the timeline and palette sections carry their own forms */
+/* waive 65: the couple named milky paper and a thin serif in their own words; the photographs carry the page, not the paper */
+/* waive 67: the names are set in capitals as the couple's reference does; capitals stay on the names only */
 @import url("./tokens.css");
 @import url("./base.css");
 
+html { scroll-behavior: smooth; }
+
 body {
-  background: var(--color-forest);
-  color: var(--color-paper);
-}
-
-.hero {
-  --arch: min(calc(50vw - var(--gutter)), 300px);
-  min-height: 100svh;
-  display: grid;
-  place-items: center;
-  padding: var(--space-xl) var(--gutter);
-  background:
-    radial-gradient(120% 70% at 50% 0%, var(--color-forest-2), transparent 70%),
-    var(--color-forest);
-}
-
-.card {
-  position: relative;
-  width: 100%;
-  max-width: 600px;
-  padding: calc(var(--arch) * 0.55) var(--space-xl) var(--space-2xl);
   background: var(--color-paper);
   color: var(--color-ink);
-  border-radius: var(--arch) var(--arch) var(--radius-card) var(--radius-card);
-  box-shadow: var(--shadow-card);
-  text-align: center;
-  display: grid;
-  justify-items: center;
-  gap: var(--space-lg);
-  animation: settle 0.7s var(--ease-out) both;
 }
 
-/* the inner hairline frame follows the arch, like the border printed on a card */
-.card::before {
+h2 {
+  font-size: clamp(2.5rem, 6vw + 1rem, 4.25rem);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  color: var(--color-forest);
+  max-width: 16ch;
+}
+
+h3 {
+  font-size: var(--text-xl);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--color-forest);
+}
+
+/* ---------- hero ---------- */
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  align-items: end;
+  color: var(--color-on-photo);
+  isolation: isolate;
+}
+
+.hero-photo,
+.hero-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-photo img {
+  object-fit: cover;
+  object-position: 50% 35%;
+}
+
+.hero::after {
   content: "";
   position: absolute;
-  inset: var(--space-sm);
-  border: var(--rule-hair) solid var(--color-accent-2);
-  border-radius: calc(var(--arch) - var(--space-sm)) calc(var(--arch) - var(--space-sm)) 2px 2px;
-  pointer-events: none;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(to top, var(--color-photo-shade), transparent 55%);
 }
 
-.lead {
-  font-size: var(--text-md);
-  color: var(--color-ink-2);
-  max-width: 26ch;
+.hero-text {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-2xl) var(--gutter) var(--space-xl);
+  text-align: center;
+  animation: settle 0.8s var(--ease-out) both;
 }
 
 .names {
-  font-size: clamp(3rem, 9vw + 1rem, 5.5rem);
-  font-weight: 400;
-  line-height: 1.02;
-  letter-spacing: var(--tracking-display);
-  color: var(--color-forest);
-  max-width: 10ch;
+  font-size: clamp(3.25rem, 11vw + 0.5rem, 7.5rem);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-on-photo);
+  max-width: none;
 }
 
-.when {
-  display: grid;
-  gap: var(--space-2xs);
+.and {
+  display: block;
+  font-size: 0.4em;
+  line-height: 1.4;
+  text-transform: none;
 }
 
-.date {
+.hero-date {
   font-family: var(--font-display);
   font-size: var(--text-2xl);
-  line-height: 1.1;
-  color: var(--color-ink);
+  font-weight: 400;
 }
 
-.time,
-.place-note {
+.hero-more {
+  margin-top: var(--space-md);
   font-size: var(--text-sm);
+  color: var(--color-on-photo);
+  text-decoration-color: currentColor;
+}
+
+/* wide screens: the portrait photo cannot fill a landscape screen without cutting faces, so it takes the right half */
+@media (min-width: 60rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    color: var(--color-forest);
+    background: var(--color-paper);
+  }
+  .hero::after { display: none; }
+  .hero-photo { position: relative; grid-column: 2; grid-row: 1; height: 100svh; }
+  .hero-photo img { object-position: 50% 40%; }
+  .hero-text { grid-column: 1; grid-row: 1; padding-block: var(--space-2xl); }
+  .names { color: var(--color-forest); font-size: clamp(4.5rem, 7vw, 7.5rem); }
+  .hero-date { color: var(--color-accent); }
+  .hero-more { color: var(--color-ink-2); }
+}
+
+/* ---------- sections ---------- */
+
+.section {
+  width: 100%;
+  max-width: 1080px;
+  margin-inline: auto;
+  padding: var(--section-gap-s) var(--gutter) 0;
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.invite {
+  justify-items: center;
+  text-align: center;
+}
+
+.invite-text,
+.dress-text,
+.rsvp-note {
+  font-size: var(--text-lead);
+  line-height: 1.55;
+  color: var(--color-ink-2);
+  max-width: 34ch;
+}
+
+.invite-text { margin-inline: auto; }
+
+.date-block {
+  display: grid;
+  gap: var(--space-2xs);
+  padding-block: var(--space-lg);
+  border-block: var(--rule-hair) solid var(--color-rule);
+  width: min(100%, 28rem);
+}
+
+.weekday,
+.date-note {
+  font-size: var(--text-md);
   color: var(--color-muted);
 }
 
-.rule {
-  width: var(--space-2xl);
-  height: var(--rule-hair);
-  border: 0;
-  margin: 0;
-  background: var(--color-accent);
+.big-date {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(3rem, 8vw + 1rem, 5.5rem);
+  line-height: 1;
+  color: var(--color-accent);
+  font-variant-numeric: lining-nums;
 }
+
+/* ---------- place ---------- */
 
 .place {
-  display: grid;
-  gap: var(--space-2xs);
+  align-items: center;
 }
 
-.place-name {
-  font-family: var(--font-display);
-  font-size: var(--text-xl);
-  line-height: 1.15;
-}
-
-.actions {
+.place-text {
   display: grid;
-  justify-items: center;
   gap: var(--space-md);
+}
+
+.place-text p { max-width: 40ch; }
+
+.address { color: var(--color-ink-2); }
+
+.note { color: var(--color-muted); }
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
   margin-top: var(--space-xs);
 }
 
+.place-photo {
+  margin: 0;
+  display: grid;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.place-photo img {
+  width: 100%;
+  border-radius: var(--radius-card);
+}
+
+figcaption {
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+
+@media (min-width: 60rem) {
+  .place { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-2xl); }
+}
+
+/* ---------- couple photos ---------- */
+
+.duo {
+  width: 100%;
+  max-width: 1080px;
+  margin: var(--section-gap-s) auto 0;
+  padding-inline: var(--gutter);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-sm);
+}
+
+.duo img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--radius-card);
+}
+
+.duo picture:last-child { margin-top: var(--space-2xl); }
+
+/* ---------- program ---------- */
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+
+.timeline li {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: var(--space-md);
+  align-items: baseline;
+  padding-block: var(--space-lg);
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.timeline li:last-child { border-bottom: var(--rule-hair) solid var(--color-rule); }
+
+.time {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2rem, 3vw + 1rem, 3rem);
+  line-height: 1;
+  color: var(--color-olive);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.timeline p {
+  margin-top: var(--space-2xs);
+  color: var(--color-muted);
+}
+
+@media (min-width: 60rem) {
+  .timeline li { grid-template-columns: 10rem minmax(0, 1fr); }
+}
+
+/* ---------- dress code ---------- */
+
+.palette {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.swatches {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md) var(--space-lg);
+}
+
+.swatches li {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-xs);
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+  text-align: center;
+}
+
+.swatch {
+  display: block;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--color-rule);
+}
+
+/* main colours are drawn larger than accents: guests should wear mostly milk and green */
+.swatches-main .swatch { width: 5.5rem; height: 5.5rem; }
+.swatches-accent .swatch { width: 3rem; height: 3rem; }
+
+.looks img {
+  width: 100%;
+  mix-blend-mode: multiply;
+}
+
+/* ---------- details ---------- */
+
+.details-list {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+.details-list article {
+  display: grid;
+  gap: var(--space-sm);
+  align-content: start;
+}
+
+.details-list p { max-width: 42ch; color: var(--color-ink-2); }
+
+@media (min-width: 48rem) {
+  .details-list { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-2xl); }
+}
+
+/* ---------- rsvp ---------- */
+
+.rsvp { padding-bottom: var(--section-gap-s); }
+
+.form {
+  display: grid;
+  gap: var(--space-lg);
+  max-width: 32rem;
+}
+
+.field {
+  display: grid;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.field > span,
+legend {
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+  padding: 0;
+  margin-bottom: var(--space-xs);
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-card);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-size: var(--text-md);
+  transition: border-color var(--dur-short) var(--ease-out);
+}
+
+input[type="text"]:hover { border-color: var(--color-muted); }
+input[type="text"]:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; border-color: var(--color-ink); }
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-block: var(--space-xs);
+  cursor: pointer;
+}
+
+.choice input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.choice input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+.form .button { justify-self: start; }
+
+.form-status {
+  min-height: 1.5em;
+  color: var(--color-ink-2);
+}
+
+/* ---------- controls ---------- */
+
 .button {
   display: inline-block;
-  padding: var(--space-md) var(--space-xl);
+  padding: var(--space-sm) var(--space-xl);
   background: var(--color-accent);
   color: var(--color-accent-ink);
+  border: var(--rule-hair) solid var(--color-accent);
   border-radius: var(--radius-pill);
   font-size: var(--text-md);
   text-decoration: none;
-  transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
 }
 
-.button:hover {
-  background: var(--color-accent-2);
+.button:hover { background: var(--color-accent-2); border-color: var(--color-accent-2); }
+.button:active { transform: translateY(1px); }
+.button:disabled { opacity: 0.6; cursor: progress; }
+
+.button-quiet {
+  background: transparent;
+  color: var(--color-accent);
 }
 
-.button:active {
-  transform: translateY(1px);
-}
+.button-quiet:hover { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
 
 .button:focus-visible,
-.link:focus-visible {
+.link:focus-visible,
+.hero-more:focus-visible,
+.phone a:focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 3px;
 }
 
 .link {
-  font-size: var(--text-sm);
-  color: var(--color-ink-2);
+  color: var(--color-accent);
   text-decoration-color: var(--color-rule);
-  transition: color var(--dur-short) var(--ease-out), text-decoration-color var(--dur-short) var(--ease-out);
+  transition: text-decoration-color var(--dur-short) var(--ease-out);
 }
 
-.link:hover {
-  color: var(--color-accent);
-  text-decoration-color: currentColor;
+.link:hover { text-decoration-color: currentColor; }
+
+/* ---------- footer ---------- */
+
+.footer {
+  position: relative;
+  min-height: 90svh;
+  display: grid;
+  align-items: end;
+  color: var(--color-on-photo);
+  isolation: isolate;
 }
+
+.footer-photo,
+.footer-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.footer-photo img { object-fit: cover; object-position: 50% 60%; }
+
+.footer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(to top, var(--color-photo-shade), transparent 60%);
+}
+
+.footer-text {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-2xl) var(--gutter) var(--space-2xl);
+  text-align: center;
+}
+
+.see-you {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2.5rem, 6vw + 1rem, 4.25rem);
+  line-height: 1.05;
+  margin-bottom: var(--space-sm);
+}
+
+.phone a {
+  color: var(--color-on-photo);
+  font-size: var(--text-lg);
+  text-decoration: none;
+}
+
+.footer .link { color: var(--color-on-photo); text-decoration-color: currentColor; }
 
 @keyframes settle {
   from { opacity: 0; transform: translateY(8px); }
@@ -150,13 +502,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card { animation: none; }
-}
-
-@media (max-width: 40rem) {
-  .card {
-    padding-inline: var(--space-lg);
-    padding-bottom: var(--space-xl);
-    gap: var(--space-md);
-  }
+  html { scroll-behavior: auto; }
+  .hero-text { animation: none; }
 }

@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//svadba//ru
+BEGIN:VEVENT
+UID:svadba-ivan-elena-20270717
+DTSTAMP:20261213T000000Z
+DTSTART;TZID=Europe/Moscow:20270717T150000
+DTEND;TZID=Europe/Moscow:20270717T230000
+SUMMARY:Свадьба Ивана и Елены
+LOCATION:Веранда «Дивный лес»\, д. Отрадное\, Красногорский р-н\, Московская обл.
+DESCRIPTION:https://ln-smtn.github.io/svadba/
+END:VEVENT
+END:VCALENDAR

@@ -1,41 +1,237 @@
 ---
 import '../styles/site.css';
+import { FORM_ENDPOINT } from '../config';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const photo = (name: string) => `${base}photos/${name}`;
+
+const MAP_URL = 'https://yandex.ru/maps/org/184472836689';
+const ROUTE_URL = 'https://yandex.ru/maps/?rtext=~55.824858%2C37.243783&rtt=auto';
+const ORGANIZER_PHONE = '+79250104267';
+const ORGANIZER_TELEGRAM = 'https://t.me/marisa_wedding';
+
+const program = [
+  { time: '15:00', title: 'Сбор гостей', text: 'Фуршет, игристое и знакомство с теми, кого вы ещё не знаете' },
+  { time: '16:00', title: 'Церемония', text: 'Самые важные слова — в лесу, рядом с вами' },
+  { time: '17:00', title: 'Банкет', text: 'Ужин, поздравления, танцы' },
+  { time: '23:00', title: 'Окончание вечера', text: 'Обнимемся на прощание' },
+];
+
+const mainColors = [
+  { name: 'молочный', token: 'milk' },
+  { name: 'светлый шалфей', token: 'sage' },
+  { name: 'оливковый', token: 'olive' },
+];
+const accentColors = [
+  { name: 'шоколад', token: 'choc' },
+  { name: 'бордо', token: 'accent' },
+  { name: 'пыльная роза', token: 'accent-2' },
+];
 ---
 <!doctype html>
 <html lang="ru">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Свадьба 17 июля 2027</title>
-    <meta name="description" content="Приглашение на свадьбу 17 июля 2027, веранда «Дивный лес»" />
+    <title>Иван и Елена — 17 июля 2027</title>
+    <meta name="description" content="Приглашение на свадьбу Ивана и Елены, 17 июля 2027, веранда «Дивный лес»" />
+    <meta property="og:title" content="Иван и Елена — 17 июля 2027" />
+    <meta property="og:description" content="Приглашаем на нашу свадьбу" />
+    <meta property="og:image" content={`https://ln-smtn.github.io${photo('hero-900.jpg')}`} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Old+Standard+TT:wght@400&display=swap&subset=cyrillic"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Golos+Text:wght@400;600&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
+    <header class="hero">
+      <picture class="hero-photo">
+        <source media="(max-width: 900px)" srcset={photo('hero-900.webp')} type="image/webp" />
+        <source srcset={photo('hero.webp')} type="image/webp" />
+        <img src={photo('hero.jpg')} alt="Иван и Елена у горного озера" fetchpriority="high" />
+      </picture>
+      <div class="hero-text">
+        <h1 class="names">Иван <span class="and">и</span> Елена</h1>
+        <p class="hero-date"><time datetime="2027-07-17">17 июля 2027</time></p>
+        <a class="hero-more" href="#priglashenie">Приглашение внутри</a>
+      </div>
+    </header>
+
     <main>
-      <section class="hero" aria-labelledby="names">
-        <article class="card">
-          <p class="lead">Приглашаем вас разделить с&nbsp;нами день нашей свадьбы</p>
-          <h1 class="names" id="names">Иван и Елена</h1>
-          <div class="when">
-            <p class="date"><time datetime="2027-07-17T15:00">17 июля 2027</time></p>
-            <p class="time">суббота, сбор гостей в 15:00</p>
+      <section class="section invite" id="priglashenie" aria-labelledby="invite-title">
+        <h2 id="invite-title">Дорогие родные и друзья!</h2>
+        <p class="invite-text">
+          Этим летом мы женимся и очень хотим, чтобы в этот день вы были рядом с&nbsp;нами.
+        </p>
+        <div class="date-block">
+          <p class="weekday">суббота</p>
+          <p class="big-date"><time datetime="2027-07-17T15:00">17.07.2027</time></p>
+          <p class="date-note">сбор гостей в 15:00</p>
+        </div>
+        <a class="link" href={`${base}svadba.ics`}>Добавить в календарь</a>
+      </section>
+
+      <section class="section place" id="mesto" aria-labelledby="place-title">
+        <div class="place-text">
+          <h2 id="place-title">Веранда «Дивный лес»</h2>
+          <p>Стеклянная веранда в лесу, на полуострове у реки.</p>
+          <p class="address">Московская область, Красногорский район, д.&nbsp;Отрадное, территория санатория «Отрадное»</p>
+          <p class="note">Парковка есть. Добираемся самостоятельно.</p>
+          <div class="buttons">
+            <a class="button" href={MAP_URL} target="_blank" rel="noopener">Открыть на карте</a>
+            <a class="button button-quiet" href={ROUTE_URL} target="_blank" rel="noopener">Построить маршрут</a>
           </div>
-          <hr class="rule" />
-          <div class="place">
-            <p class="place-name">Веранда «Дивный лес»</p>
-            <p class="place-note">санаторий «Отрадное», Красногорский район</p>
-          </div>
-          <div class="actions">
-            <a class="button" href="#anketa">Ответить на приглашение</a>
-            <a class="link" href="#mesto">Как добраться</a>
-          </div>
-        </article>
+        </div>
+        <figure class="place-photo">
+          <picture>
+            <source srcset={photo('venue.webp')} type="image/webp" />
+            <img src={photo('venue.jpg')} alt="Стеклянная веранда в лесу" loading="lazy" width="952" height="594" />
+          </picture>
+          <figcaption>Фото: marvelousforest.ru</figcaption>
+        </figure>
+      </section>
+
+      <section class="duo" aria-label="Фотографии Ивана и Елены">
+        <picture>
+          <source srcset={photo('p7.webp')} type="image/webp" />
+          <img src={photo('p7.jpg')} alt="Иван держит Елену на руках в горах" loading="lazy" width="960" height="1280" />
+        </picture>
+        <picture>
+          <source srcset={photo('p8.webp')} type="image/webp" />
+          <img src={photo('p8.jpg')} alt="Иван и Елена на камне среди зелёных склонов" loading="lazy" width="960" height="1280" />
+        </picture>
+      </section>
+
+      <section class="section program" id="programma" aria-labelledby="program-title">
+        <h2 id="program-title">Программа дня</h2>
+        <ol class="timeline">
+          {program.map((item) => (
+            <li>
+              <time class="time">{item.time}</time>
+              <div>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="section dresscode" id="dresskod" aria-labelledby="dress-title">
+        <h2 id="dress-title">Дресс-код</h2>
+        <p class="dress-text">
+          Будем рады, если вы поддержите цвета нашей свадьбы. Главные&nbsp;— молочный и&nbsp;зелёный, а&nbsp;бордо,
+          розу и&nbsp;шоколад оставьте для деталей.
+        </p>
+        <div class="palette">
+          <ul class="swatches swatches-main" aria-label="Основные цвета">
+            {mainColors.map((c) => (
+              <li><span class="swatch" style={`background: var(--color-${c.token})`}></span>{c.name}</li>
+            ))}
+          </ul>
+          <ul class="swatches swatches-accent" aria-label="Цвета для деталей">
+            {accentColors.map((c) => (
+              <li><span class="swatch" style={`background: var(--color-${c.token})`}></span>{c.name}</li>
+            ))}
+          </ul>
+        </div>
+        <picture class="looks">
+          <source srcset={photo('dresscode-looks.webp')} type="image/webp" />
+          <img src={photo('dresscode-looks.jpg')} alt="Примеры образов: костюмы и платья в зелёном, молочном, шоколадном и бордовом" loading="lazy" width="1080" height="720" />
+        </picture>
+      </section>
+
+      <section class="section details" id="detali" aria-labelledby="details-title">
+        <h2 id="details-title">Детали</h2>
+        <div class="details-list">
+          <article>
+            <h3>Подарки</h3>
+            <p>
+              Пожалуйста, не дарите нам цветы — за один вечер мы не успеем ими насладиться. Самый приятный
+              подарок — вклад в бюджет нашей молодой семьи.
+            </p>
+          </article>
+          <article>
+            <h3>Сюрпризы</h3>
+            <p>
+              Хотите подготовить сюрприз, поздравление или номер? Напишите нашему организатору Марисе — она
+              поможет вписать его в вечер.
+            </p>
+            <a class="link" href={ORGANIZER_TELEGRAM} target="_blank" rel="noopener">Написать Марисе в Telegram</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="section rsvp" id="anketa" aria-labelledby="rsvp-title">
+        <h2 id="rsvp-title">Анкета</h2>
+        <p class="rsvp-note">Заполните, пожалуйста, анкету — каждый гость отдельно.</p>
+        <form class="form" id="rsvp-form" data-endpoint={FORM_ENDPOINT} novalidate>
+          <label class="field" for="guest-name">
+            <span>Ваше имя и фамилия</span>
+            <input id="guest-name" name="name" type="text" autocomplete="name" required />
+          </label>
+          <fieldset class="field">
+            <legend>Вы придёте?</legend>
+            <label class="choice" for="attend-yes">
+              <input id="attend-yes" type="radio" name="attendance" value="Да, с радостью приду" required />
+              <span>Да, с радостью приду</span>
+            </label>
+            <label class="choice" for="attend-no">
+              <input id="attend-no" type="radio" name="attendance" value="К сожалению, не смогу" />
+              <span>К сожалению, не смогу</span>
+            </label>
+          </fieldset>
+          <button class="button" type="submit">Отправить</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
       </section>
     </main>
+
+    <footer class="footer" id="kontakty">
+      <picture class="footer-photo">
+        <source srcset={photo('p5.webp')} type="image/webp" />
+        <img src={photo('p5.jpg')} alt="Иван и Елена на закате, в небе воздушные шары" loading="lazy" />
+      </picture>
+      <div class="footer-text">
+        <p class="see-you">До встречи 17 июля!</p>
+        <p>По всем вопросам — наш организатор Мариса</p>
+        <p class="phone"><a href={`tel:${ORGANIZER_PHONE}`}>+7 925 010-42-67</a></p>
+        <a class="link" href={ORGANIZER_TELEGRAM} target="_blank" rel="noopener">Telegram</a>
+      </div>
+    </footer>
+
+    <script>
+      const form = document.getElementById('rsvp-form') as HTMLFormElement | null;
+      const status = document.getElementById('form-status');
+      form?.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (!status) return;
+        const data = new FormData(form);
+        if (!String(data.get('name') || '').trim() || !data.get('attendance')) {
+          status.textContent = 'Напишите имя и выберите, придёте ли вы.';
+          return;
+        }
+        const endpoint = form.dataset.endpoint;
+        if (!endpoint) {
+          status.textContent = 'Анкета заработает совсем скоро — загляните, пожалуйста, чуть позже.';
+          return;
+        }
+        const button = form.querySelector('button');
+        if (button) button.disabled = true;
+        status.textContent = 'Отправляем…';
+        try {
+          // Apps Script не отдаёт CORS-заголовки, поэтому no-cors: ответ не прочитать, но запись дойдёт
+          await fetch(endpoint, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(data as any) });
+          form.reset();
+          status.textContent = 'Спасибо! Ответ получен.';
+        } catch {
+          status.textContent = 'Не получилось отправить. Проверьте интернет и попробуйте ещё раз.';
+        } finally {
+          if (button) button.disabled = false;
+        }
+      });
+    </script>
   </body>
 </html>

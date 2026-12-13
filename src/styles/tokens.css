@@ -8,12 +8,13 @@
   --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
   --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
-  --color-paper: oklch(95% 0.022 78); --color-paper-2: oklch(92% 0.030 74); --color-paper-3: oklch(88% 0.034 72);
+  --color-paper: oklch(96.5% 0.016 80); --color-paper-2: oklch(92% 0.030 74); --color-paper-3: oklch(88% 0.034 72);
   --color-ink: oklch(30% 0.040 60); --color-ink-2: oklch(40% 0.040 55); --color-muted: oklch(50% 0.035 70);
   --color-rule: oklch(78% 0.035 70);
-  --color-forest: oklch(33% 0.045 118); --color-forest-2: oklch(40% 0.052 116); --color-sage: oklch(86% 0.065 110);
+  --color-forest: oklch(33% 0.045 118); --color-forest-2: oklch(40% 0.052 116); --color-olive: oklch(47% 0.055 116); --color-sage: oklch(86% 0.065 110);
+  --color-milk: oklch(92% 0.030 74); --color-choc: oklch(38% 0.043 48); --color-on-photo: oklch(98% 0.008 80); --color-photo-shade: oklch(18% 0.02 118 / 0.62);
   --color-accent: oklch(36% 0.091 12); --color-accent-ink: oklch(96% 0.015 78); --color-accent-2: oklch(53% 0.087 18); --color-focus: oklch(40% 0.18 12);
-  --font-display: "Old Standard TT", Georgia, serif; --font-body: "Golos Text", ui-sans-serif, system-ui, sans-serif; --font-outlier: var(--font-body);
+  --font-display: "Cormorant Garamond", Georgia, serif; --font-body: "Golos Text", ui-sans-serif, system-ui, sans-serif; --font-outlier: var(--font-body);
   --radius-card: 4px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: 0 1px 2px oklch(20% 0.03 118 / 0.25), 0 24px 60px oklch(18% 0.03 118 / 0.35);
   --tracking-display: -0.02em;
 }
