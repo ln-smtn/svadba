@@ -1,0 +1,162 @@
+/* Hallmark · shape: invitation card on forest ground · genre: editorial · theme: custom · job: attend · idea: "the site is the paper invitation itself, laid on the olive velvet of the hall" · vibe: "forest evening, velvet, heavy paper, quiet"
+ * paper: oklch(95% 0.022 78) · accent: oklch(36% 0.091 12) · display: Old Standard TT · body: Golos Text · hero: an arched cream card on deep olive, names large, date and place, one answer button · nav: none · footer: tbd · imagery: none · signature: the arched invitation card echoing the curved decor backdrop
+ * axes: dark/roman-serif/chromatic-burgundy · posture: committed (forest field) · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P3 H3 E3 S2 R3 V3 · weakest: S, a centred card is close to a default; the arch and the inner rose frame make it this couple's */
+/* waive 65: the couple asked in their own words for beige heavy paper and a large serif; the paper sits on olive, not on its own */
+@import url("./tokens.css");
+@import url("./base.css");
+
+body {
+  background: var(--color-forest);
+  color: var(--color-paper);
+}
+
+.hero {
+  --arch: min(calc(50vw - var(--gutter)), 300px);
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: var(--space-xl) var(--gutter);
+  background:
+    radial-gradient(120% 70% at 50% 0%, var(--color-forest-2), transparent 70%),
+    var(--color-forest);
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  padding: calc(var(--arch) * 0.55) var(--space-xl) var(--space-2xl);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border-radius: var(--arch) var(--arch) var(--radius-card) var(--radius-card);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-lg);
+  animation: settle 0.7s var(--ease-out) both;
+}
+
+/* the inner hairline frame follows the arch, like the border printed on a card */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: var(--space-sm);
+  border: var(--rule-hair) solid var(--color-accent-2);
+  border-radius: calc(var(--arch) - var(--space-sm)) calc(var(--arch) - var(--space-sm)) 2px 2px;
+  pointer-events: none;
+}
+
+.lead {
+  font-size: var(--text-md);
+  color: var(--color-ink-2);
+  max-width: 26ch;
+}
+
+.names {
+  font-size: clamp(3rem, 9vw + 1rem, 5.5rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: var(--tracking-display);
+  color: var(--color-forest);
+  max-width: 10ch;
+}
+
+.when {
+  display: grid;
+  gap: var(--space-2xs);
+}
+
+.date {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  line-height: 1.1;
+  color: var(--color-ink);
+}
+
+.time,
+.place-note {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.rule {
+  width: var(--space-2xl);
+  height: var(--rule-hair);
+  border: 0;
+  margin: 0;
+  background: var(--color-accent);
+}
+
+.place {
+  display: grid;
+  gap: var(--space-2xs);
+}
+
+.place-name {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  line-height: 1.15;
+}
+
+.actions {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-md);
+  margin-top: var(--space-xs);
+}
+
+.button {
+  display: inline-block;
+  padding: var(--space-md) var(--space-xl);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-md);
+  text-decoration: none;
+  transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+
+.button:hover {
+  background: var(--color-accent-2);
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button:focus-visible,
+.link:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.link {
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+  text-decoration-color: var(--color-rule);
+  transition: color var(--dur-short) var(--ease-out), text-decoration-color var(--dur-short) var(--ease-out);
+}
+
+.link:hover {
+  color: var(--color-accent);
+  text-decoration-color: currentColor;
+}
+
+@keyframes settle {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card { animation: none; }
+}
+
+@media (max-width: 40rem) {
+  .card {
+    padding-inline: var(--space-lg);
+    padding-bottom: var(--space-xl);
+    gap: var(--space-md);
+  }
+}
