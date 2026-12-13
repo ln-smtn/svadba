@@ -70,7 +70,6 @@ h3 {
   gap: var(--space-sm);
   padding: var(--space-2xl) var(--gutter) var(--space-xl);
   text-align: center;
-  animation: settle 0.8s var(--ease-out) both;
 }
 
 .names {
@@ -96,12 +95,6 @@ h3 {
   font-weight: 400;
 }
 
-.hero-more {
-  margin-top: var(--space-md);
-  font-size: var(--text-sm);
-  color: var(--color-on-photo);
-  text-decoration-color: currentColor;
-}
 
 /* wide screens: the portrait photo cannot fill a landscape screen without cutting faces, so it takes the right half */
 @media (min-width: 60rem) {
@@ -117,7 +110,6 @@ h3 {
   .hero-text { grid-column: 1; grid-row: 1; padding-block: var(--space-2xl); }
   .names { color: var(--color-forest); font-size: clamp(4.5rem, 7vw, 7.5rem); }
   .hero-date { color: var(--color-accent); }
-  .hero-more { color: var(--color-ink-2); }
 }
 
 /* ---------- sections ---------- */
@@ -201,7 +193,8 @@ h3 {
 .band + .band { margin-top: 0; }
 .band > .section { padding-block: var(--section-gap-s); }
 .band-sage { background: var(--color-sage-soft); }
-.band-milk { background: var(--color-milk); }
+/* lighter than the milk swatch, so the swatch stands out instead of melting into the band */
+.band-milk { background: var(--color-milk-soft); }
 .band-sage .timeline li { border-color: var(--color-sage); }
 
 /* ---------- program ---------- */
@@ -270,7 +263,7 @@ h3 {
 .swatch {
   display: block;
   border-radius: 50%;
-  box-shadow: inset 0 0 0 1px var(--color-rule);
+  box-shadow: inset 0 0 0 1px var(--color-rule), 0 1px 2px var(--color-rule);
 }
 
 /* main colours are drawn larger than accents: guests should wear mostly milk and green */
@@ -456,7 +449,6 @@ input[type="text"]::placeholder { color: var(--color-muted); }
 
 .button:focus-visible,
 .link:focus-visible,
-.hero-more:focus-visible,
 .phone a:focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 3px;
@@ -542,6 +534,33 @@ input[type="text"]::placeholder { color: var(--color-muted); }
 
 .hero-photo img { animation: photo-settle 2.4s var(--ease-out) both; }
 
+.name,
+.hero-text .and,
+.hero-date {
+  animation: rise 0.9s var(--ease-out) both;
+  animation-delay: calc(0.35s + var(--i, 0) * 0.18s);
+}
+
+.name { display: inline-block; }
+
+/* rows of the programme and the colour circles arrive one after another once their section is reached */
+.can-reveal .reveal .stagger > * {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+  transition-delay: calc(0.15s + var(--i, 0) * 0.09s);
+}
+
+.can-reveal .reveal.is-visible .stagger > * {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
 .can-reveal .reveal {
   opacity: 0;
   transform: translateY(24px);
@@ -604,7 +623,10 @@ input[type="text"]::placeholder { color: var(--color-muted); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero-text,
-  .hero-photo img { animation: none; }
+  .hero-photo img,
+  .name,
+  .hero-text .and,
+  .hero-date { animation: none; }
+  .can-reveal .reveal .stagger > * { opacity: 1; transform: none; transition: none; }
   .can-reveal .reveal { opacity: 1; transform: none; transition: none; }
 }

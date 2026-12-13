@@ -60,9 +60,8 @@ const accentColors = [
         <img src={photo('ring.jpg')} width="960" height="1280" alt="Рука Елены с помолвочным кольцом, за ней Иван и Елена в горах" fetchpriority="high" />
       </picture>
       <div class="hero-text">
-        <h1 class="names">Иван <span class="and">и</span> Елена</h1>
-        <p class="hero-date"><time datetime="2027-07-17">17 июля 2027</time></p>
-        <a class="hero-more" href="#priglashenie">Приглашение внутри</a>
+        <h1 class="names"><span class="name" style="--i: 0">Иван</span> <span class="and" style="--i: 1">и</span> <span class="name" style="--i: 2">Елена</span></h1>
+        <p class="hero-date" style="--i: 3"><time datetime="2027-07-17">17 июля 2027</time></p>
       </div>
     </header>
 
@@ -97,9 +96,9 @@ const accentColors = [
       <div class="band band-sage">
       <section class="section program reveal" id="programma" aria-labelledby="program-title">
         <h2 id="program-title">Программа дня</h2>
-        <ol class="timeline">
-          {program.map((item) => (
-            <li>
+        <ol class="timeline stagger">
+          {program.map((item, index) => (
+            <li style={`--i: ${index}`}>
               <time class="time">{item.time}</time>
               <div>
                 <h3>{item.title}</h3>
@@ -119,14 +118,14 @@ const accentColors = [
           розу и&nbsp;шоколад оставьте для деталей.
         </p>
         <div class="palette">
-          <ul class="swatches swatches-main" aria-label="Основные цвета">
-            {mainColors.map((c) => (
-              <li><span class="swatch" style={`background: var(--color-${c.token})`}></span>{c.name}</li>
+          <ul class="swatches swatches-main stagger" aria-label="Основные цвета">
+            {mainColors.map((c, index) => (
+              <li style={`--i: ${index}`}><span class="swatch" style={`background: var(--color-${c.token})`}></span>{c.name}</li>
             ))}
           </ul>
-          <ul class="swatches swatches-accent" aria-label="Цвета для деталей">
-            {accentColors.map((c) => (
-              <li><span class="swatch" style={`background: var(--color-${c.token})`}></span>{c.name}</li>
+          <ul class="swatches swatches-accent stagger" aria-label="Цвета для деталей">
+            {accentColors.map((c, index) => (
+              <li style={`--i: ${index + 3}`}><span class="swatch" style={`background: var(--color-${c.token})`}></span>{c.name}</li>
             ))}
           </ul>
         </div>
