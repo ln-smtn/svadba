@@ -11,15 +11,20 @@
 
 html { scroll-behavior: smooth; }
 
-/* on a computer the invitation keeps its phone layout: one column in the middle, the green of the hall around it */
-html { background: var(--color-forest); }
+/* on a computer the invitation keeps its phone layout: one column on milky paper that fades softly into sage at the edges */
+html {
+  background:
+    radial-gradient(ellipse 70% 120% at 50% 40%, var(--color-milk) 35%, var(--color-sage-soft) 100%)
+    fixed,
+    var(--color-milk);
+}
 
 body {
   max-width: var(--page-width);
   margin-inline: auto;
   background: var(--color-paper);
   color: var(--color-ink);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-page);
 }
 
 h2 {
