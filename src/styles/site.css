@@ -57,6 +57,11 @@ h3 {
   height: 100%;
 }
 
+.hero-photo {
+  background-size: cover;
+  background-position: 62% 35%;
+}
+
 .hero-photo img {
   object-fit: cover;
   object-position: 62% 35%;

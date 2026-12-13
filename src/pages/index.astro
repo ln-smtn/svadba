@@ -7,6 +7,9 @@ import Fireflies from '../components/Fireflies.astro';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const photo = (name: string) => `${base}photos/${name}`;
 
+// крошечная размытая копия главного фото прямо в странице: видна сразу, пока грузится настоящее
+const HERO_PLACEHOLDER = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAAAAAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAgABgDASIAAhEBAxEB/8QAGQAAAgMBAAAAAAAAAAAAAAAAAAUBBAYD/8QAKBAAAgEEAgAGAQUAAAAAAAAAAQIDAAQRIQUSBhMjMUFRYRRxsbLB/8QAGAEAAgMAAAAAAAAAAAAAAAAAAAMBAgT/xAAbEQADAAMBAQAAAAAAAAAAAAAAAQIDESExEv/aAAwDAQACEQMRAD8A7W3PzR9Sk5fA2JN5NWx4mmmcRwxRIx92kbWv8rKmNmZc4UayT8CmvCi2lM5EjnqQp0MYI0fzVHl0gjH9MuS+Jb3pIvdcMNMq/wBTRSa/s7tuTCwBZEYZfZ2SSf4wKKFewuKl8JglTzfVUlQCWIPuBTVeNfjeKbkWZW81ldIcY6g/n7xSFP09u0qkrKXBXszbGacPNdcpxK+oi9MDqTgN11r96Tr0Zj54aPjLaCS3ivJIlMrbBPx9UVQsuahsrOKO5GfKUABPc63RWialIippvp//2Q==';
+
 const MAP_URL = 'https://yandex.ru/maps/org/184472836689';
 const ROUTE_URL = 'https://yandex.ru/maps/?rtext=~55.824858%2C37.243783&rtt=auto';
 const ORGANIZER_PHONE = '+79250104267';
@@ -48,18 +51,24 @@ const accentColors = [
     <meta property="og:title" content="Иван и Елена — 17 июля 2027" />
     <meta property="og:description" content="Приглашаем на нашу свадьбу" />
     <meta property="og:image" content={`https://ln-smtn.github.io${photo('ring.jpg')}`} />
+    <link rel="preload" as="image" href={photo('ring.webp')} type="image/webp" fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Golos+Text:wght@400;600&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Golos+Text:wght@400;600&display=swap" rel="stylesheet" />
+    </noscript>
   </head>
   <body>
     <header class="hero lights-zone">
-      <picture class="hero-photo">
+      <picture class="hero-photo" style={`background-image: url(${HERO_PLACEHOLDER})`}>
         <source srcset={photo('ring.webp')} type="image/webp" />
-        <img src={photo('ring.jpg')} width="960" height="1280" alt="Рука Елены с помолвочным кольцом, за ней Иван и Елена в горах" fetchpriority="high" />
+        <img src={photo('ring.jpg')} width="960" height="1280" alt="Рука Елены с помолвочным кольцом, за ней Иван и Елена в горах" fetchpriority="high" decoding="async" />
       </picture>
       <Fireflies count={16} />
       <Garland drapes={3} sag={48} bulbsPerDrape={6} />
