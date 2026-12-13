@@ -17,6 +17,14 @@ const program = [
   { time: '23:00', title: 'Окончание вечера', text: 'Обнимемся на прощание' },
 ];
 
+const drinks = [
+  'Шампанское', 'Безалкогольное шампанское',
+  'Белое сухое вино', 'Белое полусухое вино', 'Белое полусладкое вино',
+  'Красное сухое вино', 'Красное полусухое вино', 'Красное полусладкое вино',
+  'Виски', 'Ром', 'Водка', 'Не пью алкоголь',
+];
+const dishes = ['Мясо', 'Рыба', 'Птица'];
+
 const mainColors = [
   { name: 'молочный', token: 'milk' },
   { name: 'светлый шалфей', token: 'sage' },
@@ -165,6 +173,50 @@ const accentColors = [
               <span>К сожалению, не смогу</span>
             </label>
           </fieldset>
+          <div class="if-attending" id="if-attending">
+            <fieldset class="field">
+              <legend>Что будете пить? Можно выбрать несколько</legend>
+              <div class="choices-grid">
+                {drinks.map((drink, index) => (
+                  <label class="choice" for={`drink-${index}`}>
+                    <input id={`drink-${index}`} type="checkbox" name="alcohol" value={drink} />
+                    <span>{drink}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <fieldset class="field">
+              <legend>Что предпочитаете на горячее?</legend>
+              {dishes.map((dish, index) => (
+                <label class="choice" for={`dish-${index}`}>
+                  <input id={`dish-${index}`} type="radio" name="food" value={dish} />
+                  <span>{dish}</span>
+                </label>
+              ))}
+            </fieldset>
+            <fieldset class="field">
+              <legend>Придёте с ребёнком?</legend>
+              <label class="choice" for="child-yes">
+                <input id="child-yes" type="radio" name="with_child" value="Да, с ребёнком" />
+                <span>Да, с ребёнком</span>
+              </label>
+              <label class="choice" for="child-no">
+                <input id="child-no" type="radio" name="with_child" value="Нет" />
+                <span>Нет</span>
+              </label>
+            </fieldset>
+            <div class="child-fields" id="child-fields">
+              <p class="field-hint">Данные ребёнка заполняет один из взрослых, с кем он придёт.</p>
+              <label class="field" for="child-name">
+                <span>Имя ребёнка</span>
+                <input id="child-name" name="child_name" type="text" />
+              </label>
+              <label class="field" for="child-age">
+                <span>Возраст ребёнка</span>
+                <input id="child-age" name="child_age" type="text" placeholder="например, 7 лет" />
+              </label>
+            </div>
+          </div>
           <button class="button" type="submit">Отправить</button>
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
         </form>
@@ -183,10 +235,25 @@ const accentColors = [
     <script>
       const form = document.getElementById('rsvp-form') as HTMLFormElement | null;
       const status = document.getElementById('form-status');
+      const attendingBlock = document.getElementById('if-attending');
+      const childBlock = document.getElementById('child-fields');
+
+      // лишние вопросы прячем скриптом: без скрипта анкета просто показывает всё
+      const syncVisibility = () => {
+        if (!form || !attendingBlock || !childBlock) return;
+        const data = new FormData(form);
+        attendingBlock.hidden = data.get('attendance') === 'К сожалению, не смогу';
+        childBlock.hidden = data.get('with_child') !== 'Да, с ребёнком';
+      };
+      form?.addEventListener('change', syncVisibility);
+      syncVisibility();
       form?.addEventListener('submit', async (event) => {
         event.preventDefault();
         if (!status) return;
         const data = new FormData(form);
+        if (data.get('attendance') === 'К сожалению, не смогу') {
+          ['alcohol', 'food', 'with_child', 'child_name', 'child_age'].forEach((key) => data.delete(key));
+        }
         if (!String(data.get('name') || '').trim() || !data.get('attendance')) {
           status.textContent = 'Напишите имя и выберите, придёте ли вы.';
           return;
@@ -203,6 +270,7 @@ const accentColors = [
           // Apps Script не отдаёт CORS-заголовки, поэтому no-cors: ответ не прочитать, но запись дойдёт
           await fetch(endpoint, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(data as any) });
           form.reset();
+          syncVisibility();
           status.textContent = 'Спасибо! Ответ получен.';
         } catch {
           status.textContent = 'Не получилось отправить. Проверьте интернет и попробуйте ещё раз.';
