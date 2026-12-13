@@ -1,6 +1,8 @@
 ---
 import '../styles/site.css';
 import { FORM_ENDPOINT, MUSIC_FILE } from '../config';
+import Garland from '../components/Garland.astro';
+import Fireflies from '../components/Fireflies.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const photo = (name: string) => `${base}photos/${name}`;
@@ -54,11 +56,13 @@ const accentColors = [
     />
   </head>
   <body>
-    <header class="hero">
+    <header class="hero lights-zone">
       <picture class="hero-photo">
         <source srcset={photo('ring.webp')} type="image/webp" />
         <img src={photo('ring.jpg')} width="960" height="1280" alt="Рука Елены с помолвочным кольцом, за ней Иван и Елена в горах" fetchpriority="high" />
       </picture>
+      <Fireflies count={16} />
+      <Garland drapes={3} sag={48} bulbsPerDrape={6} />
       <div class="hero-text">
         <h1 class="names"><span class="name" style="--i: 0">Иван</span> <span class="and" style="--i: 1">и</span> <span class="name" style="--i: 2">Елена</span></h1>
         <p class="hero-date" style="--i: 3"><time datetime="2027-07-17">17 июля 2027</time></p>
@@ -93,7 +97,8 @@ const accentColors = [
         </div>
       </section>
 
-      <div class="band band-sage">
+      <div class="band band-sage lights-zone">
+      <Garland drapes={3} sag={34} bulbsPerDrape={6} tone="dark" />
       <section class="section program reveal" id="programma" aria-labelledby="program-title">
         <h2 id="program-title">Программа дня</h2>
         <ol class="timeline stagger">
@@ -238,11 +243,13 @@ const accentColors = [
       </button>
     )}
 
-    <footer class="footer" id="kontakty">
+    <footer class="footer lights-zone" id="kontakty">
       <picture class="footer-photo">
         <source srcset={photo('sunset.webp')} type="image/webp" />
         <img src={photo('sunset.jpg')} alt="Иван и Елена на закате в поле, в небе воздушные шары" loading="lazy" width="960" height="1280" />
       </picture>
+      <Fireflies count={18} />
+      <Garland drapes={3} sag={44} bulbsPerDrape={6} tone="dark" />
       <div class="footer-text">
         <p class="see-you">До встречи 17 июля!</p>
         <p>По всем вопросам — наш организатор Мариса</p>
@@ -302,6 +309,15 @@ const accentColors = [
           }
         });
         play();
+      }
+
+      // огоньки мерцают только на экране: за его пределами анимация на паузе, чтобы не тратить батарею
+      const lightZones = document.querySelectorAll('.lights-zone');
+      if ('IntersectionObserver' in window) {
+        const lightsObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => entry.target.classList.toggle('lights-off', !entry.isIntersecting));
+        });
+        lightZones.forEach((zone) => lightsObserver.observe(zone));
       }
 
       const form = document.getElementById('rsvp-form') as HTMLFormElement | null;
