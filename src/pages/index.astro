@@ -32,8 +32,8 @@ const mainColors = [
 ];
 const accentColors = [
   { name: 'шоколад', token: 'choc' },
-  { name: 'бордо', token: 'accent' },
-  { name: 'пыльная роза', token: 'accent-2' },
+  { name: 'бордо', token: 'bordo' },
+  { name: 'пыльная роза', token: 'rose' },
 ];
 ---
 <!doctype html>
@@ -93,6 +93,7 @@ const accentColors = [
         </div>
       </section>
 
+      <div class="band band-sage">
       <section class="section program" id="programma" aria-labelledby="program-title">
         <h2 id="program-title">Программа дня</h2>
         <ol class="timeline">
@@ -107,7 +108,9 @@ const accentColors = [
           ))}
         </ol>
       </section>
+      </div>
 
+      <div class="band band-milk">
       <section class="section dresscode" id="dresskod" aria-labelledby="dress-title">
         <h2 id="dress-title">Дресс-код</h2>
         <p class="dress-text">
@@ -131,6 +134,7 @@ const accentColors = [
           <img src={photo('dresscode-looks.jpg')} alt="Примеры образов: костюмы и платья в зелёном, молочном, шоколадном и бордовом" loading="lazy" width="1080" height="720" />
         </picture>
       </section>
+      </div>
 
       <section class="section details" id="detali" aria-labelledby="details-title">
         <h2 id="details-title">Детали</h2>
@@ -228,6 +232,10 @@ const accentColors = [
     </main>
 
     <footer class="footer" id="kontakty">
+      <picture class="footer-photo">
+        <source srcset={photo('sunset.webp')} type="image/webp" />
+        <img src={photo('sunset.jpg')} alt="Иван и Елена на закате в поле, в небе воздушные шары" loading="lazy" width="960" height="1280" />
+      </picture>
       <div class="footer-text">
         <p class="see-you">До встречи 17 июля!</p>
         <p>По всем вопросам — наш организатор Мариса</p>
