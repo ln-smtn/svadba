@@ -45,7 +45,7 @@ const accentColors = [
     <meta name="description" content="Приглашение на свадьбу Ивана и Елены, 17 июля 2027, веранда «Дивный лес»" />
     <meta property="og:title" content="Иван и Елена — 17 июля 2027" />
     <meta property="og:description" content="Приглашаем на нашу свадьбу" />
-    <meta property="og:image" content={`https://ln-smtn.github.io${photo('hero-900.jpg')}`} />
+    <meta property="og:image" content={`https://ln-smtn.github.io${photo('ring.jpg')}`} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -56,9 +56,8 @@ const accentColors = [
   <body>
     <header class="hero">
       <picture class="hero-photo">
-        <source media="(max-width: 900px)" srcset={photo('hero-900.webp')} type="image/webp" />
-        <source srcset={photo('hero.webp')} type="image/webp" />
-        <img src={photo('hero.jpg')} width="960" height="1280" alt="Рука Елены с помолвочным кольцом, за ней Иван и Елена в горах" fetchpriority="high" />
+        <source srcset={photo('ring.webp')} type="image/webp" />
+        <img src={photo('ring.jpg')} width="960" height="1280" alt="Рука Елены с помолвочным кольцом, за ней Иван и Елена в горах" fetchpriority="high" />
       </picture>
       <div class="hero-text">
         <h1 class="names">Иван <span class="and">и</span> Елена</h1>
