@@ -1,7 +1,6 @@
 ---
 import '../styles/site.css';
 import { FORM_ENDPOINT, MUSIC_FILE } from '../config';
-import Fireflies from '../components/Fireflies.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const photo = (name: string) => `${base}photos/${name}`;
@@ -64,12 +63,11 @@ const accentColors = [
     </noscript>
   </head>
   <body>
-    <header class="hero lights-zone">
+    <header class="hero">
       <picture class="hero-photo" style={`background-image: url(${HERO_PLACEHOLDER})`}>
         <source srcset={photo('ring.webp')} type="image/webp" />
         <img src={photo('ring.jpg')} width="960" height="1280" alt="Рука Елены с помолвочным кольцом, за ней Иван и Елена в горах" fetchpriority="high" decoding="async" />
       </picture>
-      <Fireflies count={16} />
       <div class="hero-text">
         <h1 class="names"><span class="name" style="--i: 0">Иван</span> <span class="and" style="--i: 1">и</span> <span class="name" style="--i: 2">Елена</span></h1>
         <p class="hero-date" style="--i: 3"><time datetime="2027-07-17">17 июля 2027</time></p>
@@ -249,12 +247,11 @@ const accentColors = [
       </button>
     )}
 
-    <footer class="footer lights-zone" id="kontakty">
+    <footer class="footer" id="kontakty">
       <picture class="footer-photo">
         <source srcset={photo('sunset.webp')} type="image/webp" />
         <img src={photo('sunset.jpg')} alt="Иван и Елена на закате в поле, в небе воздушные шары" loading="lazy" width="960" height="1280" />
       </picture>
-      <Fireflies count={18} />
       <div class="footer-text">
         <p class="see-you">До встречи 17 июля!</p>
         <p>По всем вопросам — наш организатор Мариса</p>
@@ -314,15 +311,6 @@ const accentColors = [
           }
         });
         play();
-      }
-
-      // огоньки мерцают только на экране: за его пределами анимация на паузе, чтобы не тратить батарею
-      const lightZones = document.querySelectorAll('.lights-zone');
-      if ('IntersectionObserver' in window) {
-        const lightsObserver = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => entry.target.classList.toggle('lights-off', !entry.isIntersecting));
-        });
-        lightZones.forEach((zone) => lightsObserver.observe(zone));
       }
 
       const form = document.getElementById('rsvp-form') as HTMLFormElement | null;

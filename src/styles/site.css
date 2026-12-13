@@ -554,38 +554,6 @@ input[type="text"]::placeholder { color: var(--color-muted); }
   to { transform: scale(1); }
 }
 
-/* ---------- fireflies: warm lights drifting over the photographs ---------- */
-
-.lights-zone { position: relative; }
-
-.fireflies {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.firefly {
-  position: absolute;
-  width: var(--size);
-  height: var(--size);
-  border-radius: 50%;
-  background: var(--color-bulb);
-  box-shadow: 0 0 calc(var(--size) * 3) calc(var(--size) * 1.2) var(--color-bulb-glow);
-  opacity: 0;
-  animation: float var(--duration) ease-in-out var(--delay) infinite;
-}
-
-.lights-off .firefly { animation-play-state: paused; }
-
-@keyframes float {
-  0% { opacity: 0; transform: translate(0, 0); }
-  25% { opacity: 1; }
-  75% { opacity: 0.85; }
-  100% { opacity: 0; transform: translate(var(--drift-x), var(--drift-y)); }
-}
-
 /* ---------- small life on touch and hover ---------- */
 
 .swatches li .swatch { transition: transform var(--dur-short) var(--ease-out); }
@@ -644,6 +612,5 @@ input[type="text"]::placeholder { color: var(--color-muted); }
   .hero-text .and,
   .hero-date { animation: none; }
   .can-reveal .reveal .stagger > * { opacity: 1; transform: none; transition: none; }
-  .fireflies { display: none; }
   .can-reveal .reveal { opacity: 1; transform: none; transition: none; }
 }
