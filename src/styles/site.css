@@ -366,6 +366,45 @@ input[type="text"]:focus-visible { outline: 2px solid var(--color-focus); outlin
   .choices-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
 
+.children {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.child {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--space-sm);
+  align-items: end;
+}
+
+.remove-child {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+.add-child,
+.remove-child {
+  padding: var(--space-2xs) 0;
+  border: 0;
+  background: none;
+  color: var(--color-accent);
+  font-size: var(--text-sm);
+  text-decoration: underline;
+  text-decoration-color: var(--color-rule);
+  text-underline-offset: 0.16em;
+  cursor: pointer;
+  transition: text-decoration-color var(--dur-short) var(--ease-out);
+}
+
+.add-child { justify-self: start; font-size: var(--text-md); }
+
+.add-child:hover,
+.remove-child:hover { text-decoration-color: currentColor; }
+
+.add-child:focus-visible,
+.remove-child:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+
 .field-hint {
   font-size: var(--text-sm);
   color: var(--color-muted);

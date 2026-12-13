@@ -12,7 +12,7 @@ const ORGANIZER_TELEGRAM = 'https://t.me/marisa_wedding';
 
 const program = [
   { time: '15:00', title: 'Сбор гостей', text: 'Фуршет, игристое и знакомство с теми, кого вы ещё не знаете' },
-  { time: '16:00', title: 'Церемония', text: 'Самые важные слова — в лесу, рядом с вами' },
+  { time: '16:00', title: 'Церемония', text: 'Самые важные слова — рядом с вами' },
   { time: '17:00', title: 'Банкет', text: 'Ужин, поздравления, танцы' },
   { time: '23:00', title: 'Окончание вечера', text: 'Обнимемся на прощание' },
 ];
@@ -205,15 +205,20 @@ const accentColors = [
               </label>
             </fieldset>
             <div class="child-fields" id="child-fields">
-              <p class="field-hint">Данные ребёнка заполняет один из взрослых, с кем он придёт.</p>
-              <label class="field" for="child-name">
-                <span>Имя ребёнка</span>
-                <input id="child-name" name="child_name" type="text" />
-              </label>
-              <label class="field" for="child-age">
-                <span>Возраст ребёнка</span>
-                <input id="child-age" name="child_age" type="text" placeholder="например, 7 лет" />
-              </label>
+              <p class="field-hint">Данные детей заполняет один из взрослых, с кем они придут.</p>
+              <div class="children" id="children">
+                <div class="child">
+                  <label class="field" for="child-name-1">
+                    <span>Имя ребёнка</span>
+                    <input id="child-name-1" name="child_name" type="text" />
+                  </label>
+                  <label class="field" for="child-age-1">
+                    <span>Возраст</span>
+                    <input id="child-age-1" name="child_age" type="text" placeholder="7 лет" />
+                  </label>
+                </div>
+              </div>
+              <button class="add-child" id="add-child" type="button" hidden>Добавить ещё ребёнка</button>
             </div>
           </div>
           <button class="button" type="submit">Отправить</button>
@@ -246,12 +251,59 @@ const accentColors = [
       };
       form?.addEventListener('change', syncVisibility);
       syncVisibility();
+
+      const childrenList = document.getElementById('children');
+      const addChildButton = document.getElementById('add-child');
+      let childCount = 1;
+
+      const addChild = () => {
+        if (!childrenList) return;
+        childCount += 1;
+        const row = document.createElement('div');
+        row.className = 'child';
+        row.innerHTML = `
+          <label class="field" for="child-name-${childCount}">
+            <span>Имя ${childCount}-го ребёнка</span>
+            <input id="child-name-${childCount}" name="child_name" type="text" />
+          </label>
+          <label class="field" for="child-age-${childCount}">
+            <span>Возраст</span>
+            <input id="child-age-${childCount}" name="child_age" type="text" placeholder="7 лет" />
+          </label>
+          <button class="remove-child" type="button">Убрать</button>`;
+        row.querySelector('.remove-child')?.addEventListener('click', () => row.remove());
+        childrenList.append(row);
+        row.querySelector('input')?.focus();
+      };
+
+      const resetChildren = () => {
+        childrenList?.querySelectorAll('.child:not(:first-child)').forEach((row) => row.remove());
+        childCount = 1;
+      };
+
+      if (addChildButton) {
+        addChildButton.hidden = false;
+        addChildButton.addEventListener('click', addChild);
+      }
       form?.addEventListener('submit', async (event) => {
         event.preventDefault();
         if (!status) return;
         const data = new FormData(form);
         if (data.get('attendance') === 'К сожалению, не смогу') {
           ['alcohol', 'food', 'with_child', 'child_name', 'child_age'].forEach((key) => data.delete(key));
+        }
+        // имена и возрасты уходят двумя списками через запятую, поэтому пустые строки убираем парами,
+        // а пустой возраст заменяем прочерком — иначе в таблице возраст сдвинется к чужому имени
+        const childNames = data.getAll('child_name').map(String);
+        const childAges = data.getAll('child_age').map(String);
+        data.delete('child_name');
+        data.delete('child_age');
+        if (data.get('with_child') === 'Да, с ребёнком') {
+          childNames.forEach((childName, index) => {
+            if (!childName.trim()) return;
+            data.append('child_name', childName.trim());
+            data.append('child_age', (childAges[index] || '').trim() || '—');
+          });
         }
         if (!String(data.get('name') || '').trim() || !data.get('attendance')) {
           status.textContent = 'Напишите имя и выберите, придёте ли вы.';
@@ -269,6 +321,7 @@ const accentColors = [
           // Apps Script не отдаёт CORS-заголовки, поэтому no-cors: ответ не прочитать, но запись дойдёт
           await fetch(endpoint, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(data as any) });
           form.reset();
+          resetChildren();
           syncVisibility();
           status.textContent = 'Спасибо! Ответ получен.';
         } catch {
