@@ -1,5 +1,5 @@
 /* Hallmark · shape: photo-led invitation scroll · genre: editorial · theme: custom · job: attend · idea: "an invitation you read like a letter, opened by your own photograph at the lake" · vibe: "milky paper, olive ink, thin serif, summer"
- * paper: oklch(96.5% 0.016 80) · accent: oklch(36% 0.091 12) · display: Cormorant Garamond 300 · body: Golos Text · hero: full-bleed couple photo, names in thin caps over a soft shade · nav: none · footer: the sunset photograph, contact set on the sky · imagery: two photographs of the couple · signature: the lake photograph with the ring, names set thin across it
+ * paper: oklch(96.5% 0.016 80) · accent: oklch(36% 0.091 12) · display: Cormorant Garamond 300 · body: Golos Text · hero: full-bleed couple photo, names in thin caps over a soft shade · nav: none · footer: the sunset photograph, contact set on the sky · layout: phone column centred on every screen · imagery: two photographs of the couple · signature: the lake photograph with the ring, names set thin across it
  * axes: light/high-contrast-serif/chromatic-burgundy · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P3 H4 E3 S3 R3 V3 · weakest: S, a long single column; the timeline and palette sections carry their own forms */
 /* waive 65: the couple named milky paper and a thin serif in their own words; the photographs carry the page, not the paper */
@@ -7,15 +7,23 @@
 @import url("./tokens.css");
 @import url("./base.css");
 
+:root { --gutter: 20px; --section-gap-s: 72px; }
+
 html { scroll-behavior: smooth; }
 
+/* on a computer the invitation keeps its phone layout: one column in the middle, the green of the hall around it */
+html { background: var(--color-forest); }
+
 body {
+  max-width: var(--page-width);
+  margin-inline: auto;
   background: var(--color-paper);
   color: var(--color-ink);
+  box-shadow: var(--shadow-card);
 }
 
 h2 {
-  font-size: clamp(2.5rem, 6vw + 1rem, 4.25rem);
+  font-size: min(6vw + 1rem, 2.75rem);
   font-weight: 300;
   line-height: 1.02;
   letter-spacing: -0.01em;
@@ -73,7 +81,7 @@ h3 {
 }
 
 .names {
-  font-size: clamp(3.25rem, 11vw + 0.5rem, 7.5rem);
+  font-size: min(11vw + 0.5rem, 3.5rem);
   font-weight: 300;
   line-height: 0.95;
   letter-spacing: 0.02em;
@@ -93,23 +101,6 @@ h3 {
   font-family: var(--font-display);
   font-size: var(--text-2xl);
   font-weight: 400;
-}
-
-
-/* wide screens: the portrait photo cannot fill a landscape screen without cutting faces, so it takes the right half */
-@media (min-width: 60rem) {
-  .hero {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: center;
-    color: var(--color-forest);
-    background: var(--color-paper);
-  }
-  .hero::after { display: none; }
-  .hero-photo { position: relative; grid-column: 2; grid-row: 1; height: 100svh; }
-  .hero-photo img { object-position: 60% 40%; }
-  .hero-text { grid-column: 1; grid-row: 1; padding-block: var(--space-2xl); }
-  .names { color: var(--color-forest); font-size: clamp(4.5rem, 7vw, 7.5rem); }
-  .hero-date { color: var(--color-accent); }
 }
 
 /* ---------- sections ---------- */
@@ -156,7 +147,7 @@ h3 {
 .big-date {
   font-family: var(--font-display);
   font-weight: 300;
-  font-size: clamp(3rem, 8vw + 1rem, 5.5rem);
+  font-size: min(8vw + 1rem, 3.5rem);
   line-height: 1;
   color: var(--color-olive);
   font-variant-numeric: lining-nums;
@@ -185,7 +176,6 @@ h3 {
   gap: var(--space-sm);
   margin-top: var(--space-xs);
 }
-
 
 /* ---------- colour bands: the wedding's main colours carry the page ---------- */
 
@@ -220,7 +210,7 @@ h3 {
 .time {
   font-family: var(--font-display);
   font-weight: 300;
-  font-size: clamp(2rem, 3vw + 1rem, 3rem);
+  font-size: 2rem;
   line-height: 1;
   color: var(--color-olive);
   font-variant-numeric: lining-nums tabular-nums;
@@ -229,10 +219,6 @@ h3 {
 .timeline p {
   margin-top: var(--space-2xs);
   color: var(--color-muted);
-}
-
-@media (min-width: 60rem) {
-  .timeline li { grid-template-columns: 10rem minmax(0, 1fr); }
 }
 
 /* ---------- dress code ---------- */
@@ -289,10 +275,6 @@ h3 {
 }
 
 .details-list p { max-width: 42ch; color: var(--color-ink-2); }
-
-@media (min-width: 48rem) {
-  .details-list { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-2xl); }
-}
 
 /* ---------- rsvp ---------- */
 
@@ -362,10 +344,6 @@ input[type="text"]:focus-visible { outline: 2px solid var(--color-focus); outlin
 .choices-grid {
   display: grid;
   gap: var(--space-xs) var(--space-lg);
-}
-
-@media (min-width: 36rem) {
-  .choices-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
 
 .children {
@@ -503,21 +481,10 @@ input[type="text"]::placeholder { color: var(--color-muted); }
   text-align: center;
 }
 
-@media (min-width: 60rem) {
-  .footer {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: center;
-    background: var(--color-paper);
-  }
-  .footer::after { display: none; }
-  .footer-photo { position: relative; grid-column: 2; grid-row: 1; height: 100svh; }
-  .footer-text { grid-column: 1; grid-row: 1; }
-}
-
 .see-you {
   font-family: var(--font-display);
   font-weight: 300;
-  font-size: clamp(2.5rem, 6vw + 1rem, 4.25rem);
+  font-size: min(6vw + 1rem, 2.75rem);
   line-height: 1.05;
   margin-bottom: var(--space-sm);
 }
@@ -581,7 +548,7 @@ input[type="text"]::placeholder { color: var(--color-muted); }
 
 .sound {
   position: fixed;
-  right: var(--space-md);
+  right: max(var(--space-md), calc(50% - var(--page-width) / 2 + var(--space-md)));
   bottom: calc(var(--space-md) + env(safe-area-inset-bottom, 0px));
   z-index: var(--z-sticky);
   display: grid;
