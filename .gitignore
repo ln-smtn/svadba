@@ -9,3 +9,6 @@ tmp/
 sistem/
 .claude/
 .playwright-cli/
+
+# исходник песни — на сайт идёт сжатая копия из public/music
+/Alyona_shvec_Zvyozdy_kosmos_ty.mp3
