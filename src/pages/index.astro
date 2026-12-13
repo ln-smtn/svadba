@@ -1,6 +1,6 @@
 ---
 import '../styles/site.css';
-import { FORM_ENDPOINT } from '../config';
+import { FORM_ENDPOINT, MUSIC_FILE } from '../config';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const photo = (name: string) => `${base}photos/${name}`;
@@ -67,10 +67,11 @@ const accentColors = [
     </header>
 
     <main>
-      <section class="section invite" id="priglashenie" aria-labelledby="invite-title">
+      <section class="section invite reveal" id="priglashenie" aria-labelledby="invite-title">
         <h2 id="invite-title">Дорогие родные и друзья!</h2>
         <p class="invite-text">
-          Этим летом мы женимся и очень хотим, чтобы в этот день вы были рядом с&nbsp;нами.
+          Совсем скоро в&nbsp;нашей жизни случится самое незабываемое событие&nbsp;— наша свадьба.
+          Мы будем счастливы разделить этот день с&nbsp;самыми близкими&nbsp;— с&nbsp;вами.
         </p>
         <div class="date-block">
           <p class="weekday">суббота</p>
@@ -80,7 +81,7 @@ const accentColors = [
         <a class="link" href={`${base}svadba.ics`}>Добавить в календарь</a>
       </section>
 
-      <section class="section place" id="mesto" aria-labelledby="place-title">
+      <section class="section place reveal" id="mesto" aria-labelledby="place-title">
         <div class="place-text">
           <h2 id="place-title">Веранда «Дивный лес»</h2>
           <p>Стеклянная веранда в лесу, на полуострове у реки.</p>
@@ -94,7 +95,7 @@ const accentColors = [
       </section>
 
       <div class="band band-sage">
-      <section class="section program" id="programma" aria-labelledby="program-title">
+      <section class="section program reveal" id="programma" aria-labelledby="program-title">
         <h2 id="program-title">Программа дня</h2>
         <ol class="timeline">
           {program.map((item) => (
@@ -111,7 +112,7 @@ const accentColors = [
       </div>
 
       <div class="band band-milk">
-      <section class="section dresscode" id="dresskod" aria-labelledby="dress-title">
+      <section class="section dresscode reveal" id="dresskod" aria-labelledby="dress-title">
         <h2 id="dress-title">Дресс-код</h2>
         <p class="dress-text">
           Будем рады, если вы поддержите цвета нашей свадьбы. Главные&nbsp;— молочный и&nbsp;зелёный, а&nbsp;бордо,
@@ -136,7 +137,7 @@ const accentColors = [
       </section>
       </div>
 
-      <section class="section details" id="detali" aria-labelledby="details-title">
+      <section class="section details reveal" id="detali" aria-labelledby="details-title">
         <h2 id="details-title">Детали</h2>
         <div class="details-list">
           <article>
@@ -157,7 +158,7 @@ const accentColors = [
         </div>
       </section>
 
-      <section class="section rsvp" id="anketa" aria-labelledby="rsvp-title">
+      <section class="section rsvp reveal" id="anketa" aria-labelledby="rsvp-title">
         <h2 id="rsvp-title">Анкета</h2>
         <p class="rsvp-note">Заполните, пожалуйста, анкету — каждый гость отдельно.</p>
         <form class="form" id="rsvp-form" data-endpoint={FORM_ENDPOINT} novalidate>
@@ -231,6 +232,13 @@ const accentColors = [
       </section>
     </main>
 
+    {MUSIC_FILE && (
+      <button class="sound" id="sound" type="button" aria-pressed="false" aria-label="Включить музыку" data-src={`${base}music/${MUSIC_FILE}`}>
+        <svg class="sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" /><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" /></svg>
+        <svg class="sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" /><path d="M16.5 9.5l5 5m0-5l-5 5" fill="none" /></svg>
+      </button>
+    )}
+
     <footer class="footer" id="kontakty">
       <picture class="footer-photo">
         <source srcset={photo('sunset.webp')} type="image/webp" />
@@ -245,6 +253,58 @@ const accentColors = [
     </footer>
 
     <script>
+      // появление разделов при прокрутке: по умолчанию всё видно, скрываем только если скрипт работает
+      const revealTargets = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('can-reveal');
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          });
+        }, { rootMargin: '0px 0px -10% 0px' });
+        revealTargets.forEach((target) => observer.observe(target));
+      }
+
+      // музыка: браузеры не дают играть звук до первого касания, поэтому стартуем по первому жесту гостя
+      const soundButton = document.getElementById('sound') as HTMLButtonElement | null;
+      if (soundButton?.dataset.src) {
+        const music = new Audio(soundButton.dataset.src);
+        music.loop = true;
+        music.volume = 0.5;
+        let mutedByGuest = false;
+
+        const showState = (playing: boolean) => {
+          soundButton.setAttribute('aria-pressed', String(playing));
+          soundButton.setAttribute('aria-label', playing ? 'Выключить музыку' : 'Включить музыку');
+        };
+        const play = () => music.play().then(() => showState(true)).catch(() => showState(false));
+
+        const startOnFirstGesture = (event: Event) => {
+          if (event.target instanceof Node && soundButton.contains(event.target)) return;
+          if (!mutedByGuest && music.paused) play();
+          removeGestureListeners();
+        };
+        const removeGestureListeners = () => {
+          ['pointerdown', 'keydown'].forEach((type) => document.removeEventListener(type, startOnFirstGesture));
+        };
+        ['pointerdown', 'keydown'].forEach((type) => document.addEventListener(type, startOnFirstGesture));
+
+        soundButton.addEventListener('click', () => {
+          removeGestureListeners();
+          if (music.paused) {
+            mutedByGuest = false;
+            play();
+          } else {
+            mutedByGuest = true;
+            music.pause();
+            showState(false);
+          }
+        });
+        play();
+      }
+
       const form = document.getElementById('rsvp-form') as HTMLFormElement | null;
       const status = document.getElementById('form-status');
       const attendingBlock = document.getElementById('if-attending');

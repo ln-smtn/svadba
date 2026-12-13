@@ -166,7 +166,7 @@ h3 {
   font-weight: 300;
   font-size: clamp(3rem, 8vw + 1rem, 5.5rem);
   line-height: 1;
-  color: var(--color-accent);
+  color: var(--color-olive);
   font-variant-numeric: lining-nums;
 }
 
@@ -538,6 +538,65 @@ input[type="text"]::placeholder { color: var(--color-muted); }
 
 .footer .link { color: var(--color-forest); text-decoration-color: currentColor; }
 
+/* ---------- motion: a slow settle of the first photo, sections rise once as they arrive ---------- */
+
+.hero-photo img { animation: photo-settle 2.4s var(--ease-out) both; }
+
+.can-reveal .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+}
+
+.can-reveal .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes photo-settle {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+
+/* ---------- sound ---------- */
+
+.sound {
+  position: fixed;
+  right: var(--space-md);
+  bottom: calc(var(--space-md) + env(safe-area-inset-bottom, 0px));
+  z-index: var(--z-sticky);
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: var(--rule-hair) solid var(--color-sage);
+  border-radius: 50%;
+  background: var(--color-paper);
+  color: var(--color-forest);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+
+.sound:hover { background: var(--color-sage-soft); }
+.sound:active { transform: scale(0.96); }
+.sound:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+
+.sound svg {
+  width: 1.375rem;
+  height: 1.375rem;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sound .sound-on { display: none; }
+.sound[aria-pressed="true"] .sound-on { display: block; }
+.sound[aria-pressed="true"] .sound-off { display: none; }
+
 @keyframes settle {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: none; }
@@ -545,5 +604,7 @@ input[type="text"]::placeholder { color: var(--color-muted); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero-text { animation: none; }
+  .hero-text,
+  .hero-photo img { animation: none; }
+  .can-reveal .reveal { opacity: 1; transform: none; transition: none; }
 }
