@@ -51,7 +51,7 @@ h3 {
 
 .hero-photo img {
   object-fit: cover;
-  object-position: 50% 35%;
+  object-position: 62% 35%;
 }
 
 .hero::after {
@@ -113,7 +113,7 @@ h3 {
   }
   .hero::after { display: none; }
   .hero-photo { position: relative; grid-column: 2; grid-row: 1; height: 100svh; }
-  .hero-photo img { object-position: 50% 40%; }
+  .hero-photo img { object-position: 60% 40%; }
   .hero-text { grid-column: 1; grid-row: 1; padding-block: var(--space-2xl); }
   .names { color: var(--color-forest); font-size: clamp(4.5rem, 7vw, 7.5rem); }
   .hero-date { color: var(--color-accent); }
