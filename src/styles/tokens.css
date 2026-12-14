@@ -14,7 +14,7 @@
   --color-forest: oklch(33% 0.045 118); --color-forest-2: oklch(40% 0.052 116); --color-olive: oklch(47% 0.055 116); --color-sage: oklch(86% 0.065 110);
   --color-milk: oklch(92% 0.030 74); --color-choc: oklch(38% 0.043 48); --color-on-photo: oklch(98% 0.008 80); --color-photo-shade: oklch(18% 0.02 118 / 0.62); --color-sky-veil: oklch(96% 0.016 80 / 0.6);
   --color-accent: oklch(47% 0.055 116); --color-accent-ink: oklch(97% 0.014 80); --color-accent-2: oklch(33% 0.045 118); --color-focus: oklch(45% 0.13 120);
-  --color-bordo: oklch(36% 0.091 12); --color-rose: oklch(53% 0.087 18); --color-sage-soft: oklch(91% 0.045 110); --color-milk-soft: oklch(98.5% 0.008 85); --shadow-page: 0 0 80px oklch(60% 0.04 100 / 0.18);
+  --color-bordo: oklch(36% 0.091 12); --color-rose: #ce9ca6; --color-sage-soft: oklch(91% 0.045 110); --color-milk-soft: oklch(98.5% 0.008 85); --shadow-page: 0 0 80px oklch(60% 0.04 100 / 0.18);
   --color-bulb: oklch(96% 0.07 88); --color-bulb-glow: oklch(88% 0.15 80 / 0.55); --color-wire: oklch(28% 0.03 118 / 0.55); --color-wire-dark: oklch(40% 0.05 116 / 0.7);
   --font-display: "Cormorant Garamond", Georgia, serif; --font-body: "Golos Text", ui-sans-serif, system-ui, sans-serif; --font-outlier: var(--font-body);
   --radius-card: 4px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: 0 1px 2px oklch(20% 0.03 118 / 0.25), 0 24px 60px oklch(18% 0.03 118 / 0.35);
