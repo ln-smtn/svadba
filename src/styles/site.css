@@ -1,5 +1,5 @@
 /* Hallmark · shape: photo-led invitation scroll · genre: editorial · theme: custom · job: attend · idea: "an invitation you read like a letter, opened by your own photograph at the lake" · vibe: "milky paper, olive ink, thin serif, summer"
- * paper: oklch(96.5% 0.016 80) · accent: oklch(36% 0.091 12) · display: Cormorant Garamond 300 · body: Golos Text · hero: full-bleed couple photo, names in thin caps over a soft shade · nav: none · footer: the sunset photograph, contact set on the sky · layout: phone column centred on every screen · imagery: two photographs of the couple · signature: the lake photograph with the ring, names set thin across it
+ * paper: oklch(96.5% 0.016 80) · accent: oklch(36% 0.091 12) · display: Cormorant Garamond 300 · body: Golos Text · hero: full-bleed photo on mobile, split cover on desktop · nav: none · footer: the sunset photograph, contact set on the sky · layout: narrow mobile column and wide desktop sections · imagery: two photographs of the couple · signature: the lake photograph with the ring
  * axes: light/high-contrast-serif/chromatic-burgundy · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P3 H4 E3 S3 R3 V3 · weakest: S, a long single column; the timeline and palette sections carry their own forms */
 /* waive 65: the couple named milky paper and a thin serif in their own words; the photographs carry the page, not the paper */
@@ -11,7 +11,7 @@
 
 html { scroll-behavior: smooth; }
 
-/* on a computer the invitation keeps its phone layout: one column on milky paper that fades softly into sage at the edges */
+/* A soft sage edge frames the invitation on narrower screens. */
 html {
   background:
     radial-gradient(ellipse 70% 120% at 50% 40%, var(--color-milk) 35%, var(--color-sage-soft) 100%)
@@ -603,6 +603,100 @@ input[type="text"]::placeholder { color: var(--color-muted); }
 @keyframes settle {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: none; }
+}
+
+@media (min-width: 66rem) {
+  :root {
+    --gutter: clamp(2.5rem, 5vw, 5rem);
+    --section-gap-s: 6rem;
+  }
+
+  body { max-width: none; box-shadow: none; }
+
+  .hero {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: stretch;
+    min-height: clamp(40rem, 88svh, 58rem);
+    background: var(--color-milk-soft);
+    color: var(--color-forest);
+  }
+
+  .hero-photo {
+    position: relative;
+    inset: auto;
+    grid-column: 2;
+    grid-row: 1;
+    overflow: hidden;
+  }
+
+  .hero-photo,
+  .hero-photo img { background-position: 50% 43%; object-position: 50% 43%; }
+
+  .hero::after { display: none; }
+
+  .hero-text {
+    grid-column: 1;
+    grid-row: 1;
+    align-content: center;
+    gap: var(--space-xl);
+    padding: var(--gutter);
+  }
+
+  .names {
+    font-size: clamp(5rem, 8vw, 8.5rem);
+    color: inherit;
+  }
+
+  .hero-date {
+    width: min(100%, 14rem);
+    padding-top: var(--space-md);
+    border-top: var(--rule-hair) solid var(--color-rule);
+  }
+
+  .section { max-width: 86rem; }
+  h2 { font-size: var(--text-section); }
+
+  .place-text {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+    column-gap: var(--section-gap-s);
+  }
+
+  .place-text h2 { grid-column: 1; grid-row: 1 / span 4; }
+  .place-text > :not(h2) { grid-column: 2; }
+
+  .timeline {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-lg);
+  }
+
+  .timeline li {
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: var(--space-sm);
+    padding-block: var(--space-lg) 0;
+  }
+
+  .timeline li:last-child { border-bottom: 0; }
+
+  .dresscode {
+    grid-template-columns: minmax(19rem, 0.78fr) minmax(0, 1.35fr);
+    grid-template-areas: "title looks" "text looks" "palette looks";
+    grid-template-rows: auto auto 1fr;
+    column-gap: clamp(1.75rem, 4vw, 4.5rem);
+    align-items: start;
+  }
+
+  .dresscode h2 { grid-area: title; }
+  .dress-text { grid-area: text; }
+  .dresscode .palette { grid-area: palette; }
+  .dresscode .looks { grid-area: looks; align-self: center; }
+
+  .dresscode .swatches { column-gap: clamp(0.75rem, 1.6vw, 1.5rem); }
+
+  .details-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rsvp { max-width: 32rem; padding-inline: var(--space-md); }
+  .footer { min-height: clamp(35rem, 75svh, 50rem); }
+  .sound { right: var(--space-lg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
