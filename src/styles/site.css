@@ -661,7 +661,23 @@ input[type="text"]::placeholder { color: var(--color-muted); }
 
   .details-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rsvp { max-width: 32rem; padding-inline: var(--space-md); }
-  .footer { min-height: clamp(35rem, 75svh, 50rem); }
+
+  .footer {
+    min-height: 0;
+    grid-template-columns: minmax(0, 27rem) minmax(0, 26rem);
+    justify-content: center;
+    align-items: center;
+    gap: clamp(2.5rem, 6vw, 6rem);
+    padding: var(--section-gap-s) var(--gutter);
+    background: var(--color-milk-soft);
+  }
+
+  .footer-photo,
+  .footer-photo img { position: static; height: auto; }
+  .footer-photo img { object-fit: contain; }
+  .footer::after { display: none; }
+  .footer-text { padding: 0; }
+
   .sound { right: var(--space-lg); }
 }
 
