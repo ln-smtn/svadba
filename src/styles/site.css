@@ -289,6 +289,12 @@ h3 {
 
 .rsvp { padding-bottom: var(--section-gap-s); }
 
+.rsvp-plea {
+  max-width: 34ch;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
 .form {
   display: grid;
   gap: var(--space-lg);
