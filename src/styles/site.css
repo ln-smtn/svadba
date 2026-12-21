@@ -692,7 +692,7 @@ input[type="text"]::placeholder { color: var(--color-muted); }
 
 .envelope {
   position: relative;
-  width: min(94vw, 480px);
+  width: min(100%, 480px);
   aspect-ratio: 3 / 2;
   display: block;
   border: 0;
@@ -879,7 +879,7 @@ input[type="text"]::placeholder { color: var(--color-muted); }
 
 @media (min-width: 700px) {
   /* A dominant, near-full envelope on wide screens too — the same stacked layout as mobile, just bigger. */
-  .envelope { width: min(70vw, 860px); }
+  .envelope { width: min(100%, 860px); }
   .envelope-heading > p:first-child { font-size: var(--text-md); }
 }
 @media (max-width: 600px) {
