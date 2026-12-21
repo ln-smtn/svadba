@@ -17,7 +17,7 @@ const program = [
   { time: '15:00', title: 'Сбор гостей', text: 'Фуршет, игристое и знакомство с теми, кого вы ещё не знаете' },
   { time: '16:00', title: 'Церемония', text: 'Самые важные слова — рядом с вами' },
   { time: '17:00', title: 'Банкет', text: 'Ужин, поздравления, танцы' },
-  { time: '23:00', title: 'Окончание вечера', text: 'Обнимемся на прощание' },
+  { time: '23:00', title: 'Окончание вечера', text: 'Спасибо, что разделили этот день с нами!' },
 ];
 
 const drinks = [
@@ -38,6 +38,9 @@ const accentColors = [
   { name: 'бордо', token: 'bordo' },
   { name: 'пыльная роза', token: 'rose' },
 ];
+const weddingDate = '2027-07-17T15:00:00+03:00';
+const weekdays = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+const calendarDays = [...Array(3).fill(null), ...Array.from({ length: 31 }, (_, i) => i + 1), null];
 ---
 <!doctype html>
 <html lang="ru">
@@ -49,6 +52,7 @@ const accentColors = [
     <meta property="og:title" content="Иван и Елена — 17 июля 2027" />
     <meta property="og:description" content="Приглашаем на нашу свадьбу" />
     <meta property="og:image" content={`https://ln-smtn.github.io${photo('ring.jpg')}`} />
+    <link rel="preload" as="image" href={photo('envelope-sage-paper.webp')} type="image/webp" fetchpriority="high" />
     <link rel="preload" as="image" href={photo('ring.webp')} type="image/webp" fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -62,7 +66,27 @@ const accentColors = [
       <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Golos+Text:wght@400;600&display=swap" rel="stylesheet" />
     </noscript>
   </head>
-  <body>
+  <body class="wedding-preview">
+    <div class="envelope-intro" id="envelope-intro" role="dialog" aria-modal="true" aria-label="Свадебное приглашение" tabindex="-1" style={`--envelope-art: url('${photo('envelope-sage-paper.webp')}')`} hidden>
+      <div class="envelope-heading">
+        <p>Свадебное приглашение</p>
+        <p class="envelope-names">Иван и Елена</p>
+        <p class="envelope-date"><time datetime="2027-07-17">17 июля 2027</time></p>
+      </div>
+      <button class="envelope" id="open-invitation" type="button" aria-label="Открыть приглашение с музыкой">
+        <span class="envelope-art" aria-hidden="true"></span>
+        <span class="wax-seal" aria-hidden="true"><img src={photo('wax-seal-burgundy.webp')} alt="" width="420" height="420" fetchpriority="high" /></span>
+      </button>
+      <div class="envelope-actions">
+        <p>Нажмите на печать, чтобы открыть приглашение</p>
+        <button type="button" class="open-silent" id="open-silent">Открыть без музыки</button>
+      </div>
+    </div>
+    <script is:inline>
+      document.getElementById('envelope-intro').hidden = false;
+      document.documentElement.classList.add('invitation-closed');
+    </script>
+    <div class="invitation-page" id="invitation-page">
     <header class="hero">
       <picture class="hero-photo" style={`background-image: url(${HERO_PLACEHOLDER})`}>
         <source srcset={photo('ring.webp')} type="image/webp" />
@@ -81,10 +105,18 @@ const accentColors = [
           Совсем скоро в&nbsp;нашей жизни случится самое незабываемое событие&nbsp;— свадьба.
           Мы будем счастливы разделить этот день с&nbsp;самыми близкими&nbsp;— с&nbsp;вами.
         </p>
-        <div class="date-block">
-          <p class="weekday">суббота</p>
-          <p class="big-date"><time datetime="2027-07-17T15:00">17.07.2027</time></p>
-          <p class="date-note">сбор гостей в 15:00</p>
+        <div class="date-block calendar-block">
+          <div class="calendar-sheet">
+            <p class="calendar-month">Июль 2027</p>
+            <div class="calendar-grid" aria-label="Календарь на июль 2027 года">
+              {weekdays.map((day) => <span class="calendar-weekday">{day}</span>)}
+              {calendarDays.map((day) => day === 17 ? (
+                <time class="calendar-wedding" datetime={weddingDate} aria-label="17 июля, день свадьбы">17</time>
+              ) : <span aria-hidden={day === null ? 'true' : undefined}>{day ?? ''}</span>)}
+            </div>
+          </div>
+          <p class="big-date"><time datetime={weddingDate}>17.07.2027</time></p>
+          <p class="date-note">Суббота, сбор гостей в 15:00</p>
         </div>
         <a class="link" href={`${base}svadba.ics`}>Добавить в календарь</a>
       </section>
@@ -168,7 +200,7 @@ const accentColors = [
 
       <section class="section rsvp reveal" id="anketa" aria-labelledby="rsvp-title">
         <h2 id="rsvp-title">Анкета</h2>
-        <p class="rsvp-note">Заполните, пожалуйста, анкету — каждый гость отдельно.</p>
+        <p class="rsvp-note">Заполните, пожалуйста, анкету — каждый гость отдельно.<br />Просьба заполнить до 10 января.</p>
         <form class="form" id="rsvp-form" data-endpoint={FORM_ENDPOINT} novalidate>
           <label class="field" for="guest-name">
             <span>Ваше имя и фамилия</span>
@@ -262,6 +294,20 @@ const accentColors = [
         <a class="link" href={ORGANIZER_TELEGRAM} target="_blank" rel="noopener">Telegram</a>
       </div>
     </footer>
+    <section class="section countdown reveal" aria-labelledby="countdown-title" data-countdown={weddingDate}>
+      <div class="countdown-inner">
+        <h2 id="countdown-title">До нашей свадьбы осталось</h2>
+        <div class="countdown-grid" role="timer" aria-label="Время до начала свадьбы">
+          {['дней', 'часов', 'минут', 'секунд'].map((unit) => (
+            <div class="countdown-unit">
+              <span class="countdown-number">00</span><span class="countdown-label">{unit}</span>
+            </div>
+          ))}
+        </div>
+        <p class="countdown-finished" hidden>Сегодня наш день!</p>
+      </div>
+    </section>
+    </div>
 
     <script>
       // появление разделов при прокрутке: по умолчанию всё видно, скрываем только если скрипт работает
@@ -280,6 +326,8 @@ const accentColors = [
 
       // музыка: браузеры не дают играть звук до первого касания, поэтому стартуем по первому жесту гостя
       const soundButton = document.getElementById('sound') as HTMLButtonElement | null;
+      const intro = document.getElementById('envelope-intro');
+      let startMusic: (() => void) | undefined;
       if (soundButton?.dataset.src) {
         const music = new Audio(soundButton.dataset.src);
         music.loop = true;
@@ -291,6 +339,7 @@ const accentColors = [
           soundButton.setAttribute('aria-label', playing ? 'Выключить музыку' : 'Включить музыку');
         };
         const play = () => music.play().then(() => showState(true)).catch(() => showState(false));
+        startMusic = () => { void play(); };
 
         const startOnFirstGesture = (event: Event) => {
           if (event.target instanceof Node && soundButton.contains(event.target)) return;
@@ -300,7 +349,7 @@ const accentColors = [
         const removeGestureListeners = () => {
           ['pointerdown', 'keydown'].forEach((type) => document.removeEventListener(type, startOnFirstGesture));
         };
-        ['pointerdown', 'keydown'].forEach((type) => document.addEventListener(type, startOnFirstGesture));
+        if (!intro) ['pointerdown', 'keydown'].forEach((type) => document.addEventListener(type, startOnFirstGesture));
 
         soundButton.addEventListener('click', () => {
           removeGestureListeners();
@@ -313,7 +362,66 @@ const accentColors = [
             showState(false);
           }
         });
-        play();
+        if (!intro) play();
+      }
+
+      // The first deliberate tap both opens the paper envelope and gives the browser permission to play audio.
+      if (intro) {
+        const page = document.getElementById('invitation-page');
+        const openButton = document.getElementById('open-invitation') as HTMLButtonElement;
+        const silentButton = document.getElementById('open-silent') as HTMLButtonElement;
+        const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        intro.hidden = false;
+        document.documentElement.classList.add('invitation-closed');
+        if (page) page.inert = true;
+        intro.focus({ preventScroll: true });
+
+        const open = (withMusic: boolean) => {
+          if (intro.classList.contains('opening')) return;
+          if (withMusic) startMusic?.();
+          intro.classList.add('opening');
+          openButton.disabled = true;
+          silentButton.disabled = true;
+          window.setTimeout(() => {
+            intro.hidden = true;
+            document.documentElement.classList.remove('invitation-closed');
+            if (page) page.inert = false;
+            const heading = document.querySelector<HTMLElement>('.hero .names');
+            heading?.setAttribute('tabindex', '-1');
+            heading?.focus({ preventScroll: true });
+          }, reducedMotion ? 0 : 260);
+        };
+        openButton.addEventListener('click', () => open(true));
+        silentButton.addEventListener('click', () => open(false));
+      }
+
+      const countdown = document.querySelector<HTMLElement>('[data-countdown]');
+      if (countdown?.dataset.countdown) {
+        const target = new Date(countdown.dataset.countdown).getTime();
+        const units = [...countdown.querySelectorAll<HTMLElement>('.countdown-unit')];
+        const plurals = new Intl.PluralRules('ru');
+        const labels = [ ['день', 'дня', 'дней'], ['час', 'часа', 'часов'], ['минута', 'минуты', 'минут'], ['секунда', 'секунды', 'секунд'] ];
+        const updateCountdown = () => {
+          const seconds = Math.max(0, Math.floor((target - Date.now()) / 1000));
+          const values = [Math.floor(seconds / 86400), Math.floor(seconds / 3600) % 24, Math.floor(seconds / 60) % 60, seconds % 60];
+          units.forEach((unit, index) => {
+            const number = unit.querySelector<HTMLElement>('.countdown-number');
+            const label = unit.querySelector<HTMLElement>('.countdown-label');
+            const next = String(values[index]).padStart(2, '0');
+            if (number && number.textContent !== next) {
+              number.textContent = next;
+              if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                number.animate([{ opacity: 0.55, transform: 'translateY(4px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 300, easing: 'ease-out' });
+              }
+            }
+            const plural = plurals.select(values[index]);
+            if (label) label.textContent = labels[index][plural === 'one' ? 0 : plural === 'few' ? 1 : 2];
+          });
+          const finished = countdown.querySelector<HTMLElement>('.countdown-finished');
+          if (finished) finished.hidden = seconds > 0;
+        };
+        updateCountdown();
+        window.setInterval(updateCountdown, 1000);
       }
 
       const form = document.getElementById('rsvp-form') as HTMLFormElement | null;

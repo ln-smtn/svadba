@@ -291,7 +291,7 @@ h3 {
 
 .rsvp-plea {
   max-width: 34ch;
-  font-size: var(--text-md);
+  font-size: 1.0625rem;
   color: var(--color-ink-2);
 }
 
@@ -651,6 +651,249 @@ input[type="text"]::placeholder { color: var(--color-muted); }
   .sound { right: var(--space-lg); }
 }
 
+/* The sealed envelope that greets guests before the invitation itself: one flat image plus a wax seal, so opening can never flash an empty layer underneath. */
+.wedding-preview {
+  --envelope-stock: oklch(35% 0.055 115);
+  --envelope-lining: oklch(24% 0.035 115);
+  --envelope-shadow: oklch(24% 0.03 108 / 0.22);
+  --envelope-shadow-soft: oklch(24% 0.03 108 / 0.13);
+  --calendar-line: oklch(92% 0.025 80 / 0.6);
+  --calendar-text: oklch(97% 0.014 80);
+  --calendar-muted: oklch(86% 0.025 100);
+}
+
+.wedding-preview .invitation-page { overflow: clip; }
+.invitation-closed { overflow-y: hidden; }
+.invitation-closed .wedding-preview { overflow-y: hidden; }
+
+.envelope-intro {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  justify-items: center;
+  gap: var(--space-lg);
+  padding: clamp(24px, 5vw, 72px);
+  overflow: clip;
+  background: var(--color-paper);
+  color: var(--color-forest);
+  text-align: center;
+  isolation: isolate;
+}
+.envelope-intro:focus { outline: none; }
+.envelope-heading {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: end;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-sm);
+}
+.envelope-heading > p:first-child { color: var(--color-muted); font-size: var(--text-sm); }
+.envelope-names {
+  font: 300 clamp(3rem, 6.2vw, 5.75rem)/1 var(--font-display);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.envelope-date { font: 400 var(--text-xl)/1.2 var(--font-display); color: var(--color-bordo); }
+
+.envelope {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: center;
+  width: min(100%, 580px);
+  aspect-ratio: 3 / 2;
+  display: block;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: var(--space-3xs);
+  outline: none;
+  filter: drop-shadow(0 15px 20px var(--envelope-shadow)) drop-shadow(0 3px 4px var(--envelope-shadow-soft));
+  -webkit-tap-highlight-color: transparent;
+}
+.envelope:focus, .envelope:focus-visible { outline: none; }
+.envelope-art {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--space-3xs);
+  background-color: var(--envelope-stock);
+  /* Thin fold creases drawn to match the 3:2 envelope exactly, so the closed face reads as a folded paper envelope rather than a flat printed card. */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200'%3E%3Cpath d='M0 0L150 100L300 0M0 200L150 100L300 200' fill='none' stroke='rgba(28,36,18,0.3)' stroke-width='1'/%3E%3C/svg%3E"),
+    var(--envelope-art);
+  background-size: 100% 100%, 100% 100%;
+  background-position: center, center;
+}
+.wax-seal {
+  position: absolute;
+  top: 54.3%;
+  left: 50%;
+  z-index: 8;
+  display: grid;
+  place-items: center;
+  width: 25.5%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(-7deg);
+  transition: transform 280ms var(--ease-out);
+}
+.wax-seal img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(3px 5px 5px var(--envelope-shadow));
+}
+.envelope:hover .wax-seal { transform: translate(-50%, -50%) rotate(-2deg) scale(1.035); }
+.envelope:active .wax-seal { transform: translate(-50%, -50%) rotate(-2deg) scale(0.96); }
+
+.envelope-actions {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: start;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-sm);
+  padding-top: var(--space-lg);
+}
+.envelope-actions p { font-size: var(--text-md); max-width: 29ch; text-wrap: balance; }
+.open-silent {
+  padding: var(--space-xs) var(--space-sm);
+  border: 0;
+  background: transparent;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.open-silent:hover { color: var(--color-forest); }
+.open-silent:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+.opening { animation: envelope-exit 0.25s ease both; pointer-events: none; }
+.opening .wax-seal { animation: seal-release 0.22s ease both; }
+.opening .envelope-heading, .opening .envelope-actions { animation: intro-text-out 0.2s ease both; }
+
+@keyframes seal-release {
+  0% { opacity: 1; transform: translate(-50%, -50%) rotate(-7deg); }
+  100% { opacity: 0; transform: translate(-45%, -58%) rotate(6deg) scale(1.08); }
+}
+@keyframes intro-text-out { to { opacity: 0; transform: translateY(6px); } }
+@keyframes envelope-exit { to { opacity: 0; visibility: hidden; } }
+
+.invitation-closed .wedding-preview .hero-photo img,
+.invitation-closed .wedding-preview .hero-text * { animation-play-state: paused; }
+
+/* The printed calendar inside the invitation, in the site's forest colour. */
+.wedding-preview .calendar-block {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-md);
+  padding-block: 0;
+  border: 0;
+  width: min(100%, 340px);
+}
+.calendar-sheet {
+  width: 100%;
+  display: grid;
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+  background: var(--color-forest);
+  color: var(--calendar-text);
+  border-radius: var(--radius-card);
+}
+.calendar-month {
+  font: 400 var(--text-2xl)/1 var(--font-display);
+  text-align: center;
+}
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--space-3xs);
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+.calendar-grid > * {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  font-size: var(--text-sm);
+  line-height: 1;
+}
+.calendar-weekday { color: var(--calendar-muted); font-size: var(--text-xs) !important; }
+.calendar-wedding {
+  position: relative;
+  border-radius: 50%;
+  color: var(--color-forest);
+  background: var(--color-milk);
+  font-weight: 600;
+}
+.calendar-wedding::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border: 1px solid var(--calendar-line);
+  border-radius: 50%;
+}
+.wedding-preview .calendar-block .big-date { margin-top: var(--space-xs); }
+.wedding-preview .calendar-block .date-note { font-size: var(--text-sm); }
+
+/* The final countdown, following the sunset photograph in the footer. */
+.wedding-preview .countdown {
+  width: min(100%, 810px);
+  text-align: center;
+  padding-block: var(--space-3xl);
+}
+.countdown-inner {
+  border-block: 1px solid var(--color-rule);
+  padding-block: var(--space-xl);
+  display: grid;
+  justify-items: center;
+  gap: var(--space-xl);
+}
+.wedding-preview .countdown h2 { font-size: clamp(2.4rem, 4.8vw, 3.75rem); max-width: 15ch; }
+.countdown-grid { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.countdown-unit { display: grid; gap: var(--space-xs); justify-items: center; min-width: 0; }
+.countdown-unit + .countdown-unit { border-left: 1px solid var(--color-rule); }
+.countdown-number {
+  font: 300 clamp(2.3rem, 8vw, 4.8rem)/0.88 var(--font-display);
+  letter-spacing: -0.035em;
+  color: var(--color-forest);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.countdown-label { font-size: clamp(0.65rem, 1.4vw, 0.875rem); color: var(--color-muted); }
+.countdown-finished { color: var(--color-olive); }
+
+@media (max-width: 700px) {
+  .envelope-intro {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    row-gap: var(--space-lg);
+    padding: var(--space-xl) var(--space-lg);
+  }
+  .envelope-heading { grid-column: 1; grid-row: 1; align-self: end; }
+  .envelope {
+    grid-column: 1;
+    grid-row: 2;
+    width: min(94vw, 480px);
+  }
+  .envelope-actions { grid-column: 1; grid-row: 3; align-self: start; padding-top: 0; }
+}
+@media (max-width: 600px) {
+  .calendar-sheet { padding: var(--space-lg) var(--space-md); gap: var(--space-md); }
+  .wedding-preview .countdown { padding-block: var(--space-2xl); }
+  .countdown-inner { padding-block: var(--space-lg); gap: var(--space-lg); }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .envelope-intro { gap: var(--space-sm); padding: var(--space-md); }
+  .envelope { width: min(100%, 80svh); }
+  .envelope-names { font-size: var(--text-display-s); }
+  .envelope-actions { padding-top: var(--space-sm); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .hero-photo img,
@@ -659,4 +902,5 @@ input[type="text"]::placeholder { color: var(--color-muted); }
   .hero-date { animation: none; }
   .can-reveal .reveal .stagger > * { opacity: 1; transform: none; transition: none; }
   .can-reveal .reveal { opacity: 1; transform: none; transition: none; }
+  .opening, .opening .wax-seal, .opening .envelope-heading, .opening .envelope-actions { animation: none; }
 }
