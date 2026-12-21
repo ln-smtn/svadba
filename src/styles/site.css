@@ -786,6 +786,7 @@ input[type="text"]::placeholder { color: var(--color-muted); }
 
 .invitation-closed .wedding-preview .hero-photo img,
 .invitation-closed .wedding-preview .hero-text * { animation-play-state: paused; }
+.names:focus { outline: none; }
 
 /* The printed calendar inside the invitation, in the site's forest colour. */
 .wedding-preview .calendar-block {
@@ -801,7 +802,7 @@ input[type="text"]::placeholder { color: var(--color-muted); }
   display: grid;
   gap: var(--space-lg);
   padding: var(--space-lg);
-  background: var(--color-forest);
+  background: var(--color-olive);
   color: var(--calendar-text);
   border-radius: var(--radius-card);
 }
