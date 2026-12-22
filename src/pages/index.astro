@@ -72,7 +72,9 @@ const calendarDays = [...Array(3).fill(null), ...Array.from({ length: 31 }, (_, 
         <p>Свадебное приглашение</p>
       </div>
       <button class="envelope" id="open-invitation" type="button" aria-label="Открыть приглашение с музыкой">
-        <span class="envelope-art" aria-hidden="true"></span>
+        <span class="envelope-lining" aria-hidden="true"></span>
+        <span class="envelope-body" aria-hidden="true"></span>
+        <span class="envelope-flap" aria-hidden="true"></span>
         <span class="wax-seal" aria-hidden="true"><img src={photo('wax-seal-burgundy.webp')} alt="" width="420" height="420" fetchpriority="high" /></span>
         <span class="postmark" aria-hidden="true"></span>
       </button>
@@ -388,7 +390,7 @@ const calendarDays = [...Array(3).fill(null), ...Array.from({ length: 31 }, (_, 
             const heading = document.querySelector<HTMLElement>('.hero .names');
             heading?.setAttribute('tabindex', '-1');
             heading?.focus({ preventScroll: true });
-          }, reducedMotion ? 0 : 260);
+          }, reducedMotion ? 0 : 600);
         };
         openButton.addEventListener('click', () => open(true));
         silentButton.addEventListener('click', () => open(false));
