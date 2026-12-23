@@ -705,10 +705,20 @@ input[type="text"]::placeholder { color: var(--color-muted); }
   -webkit-tap-highlight-color: transparent;
 }
 .envelope:focus, .envelope:focus-visible { outline: none; }
-.envelope-art {
+/* A glimpse of the real hero photo underneath, shown for a moment as the flap lifts away. */
+.envelope-lining {
   position: absolute;
   inset: 0;
   border-radius: var(--space-3xs);
+  background-image: var(--envelope-lining-photo);
+  background-size: cover;
+  background-position: center 5%;
+}
+/* The closed face is split along the real fold line: a lower body and a top flap, so opening can lift the flap for real. */
+.envelope-body,
+.envelope-flap {
+  position: absolute;
+  inset: 0;
   background-color: var(--envelope-stock);
   /* Thin fold creases drawn to match the 3:2 envelope exactly, so the closed face reads as a folded paper envelope rather than a flat printed card. */
   background-image:
@@ -720,6 +730,12 @@ input[type="text"]::placeholder { color: var(--color-muted); }
   box-shadow:
     inset 0 0 0 2px oklch(80% 0.09 83 / 0.6),
     inset 0 0 0 6px oklch(80% 0.09 83 / 0.22);
+}
+.envelope-body { border-radius: var(--space-3xs); clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%); }
+.envelope-flap {
+  border-radius: var(--space-3xs);
+  clip-path: polygon(0 0, 100% 0, 50% 52%);
+  transform-origin: 50% 0;
 }
 .wax-seal {
   position: absolute;
@@ -782,9 +798,17 @@ input[type="text"]::placeholder { color: var(--color-muted); }
 .open-silent:hover { color: var(--color-forest); }
 .open-silent:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
-.opening { animation: envelope-exit 0.25s ease both; pointer-events: none; }
+.opening { animation: envelope-exit 0.16s 0.28s ease both; pointer-events: none; }
 .opening .wax-seal { animation: seal-release 0.22s ease both; }
+.opening .envelope-flap { animation: flap-lift 0.35s 0.05s var(--ease-in-out) both; }
 .opening .envelope-heading, .opening .envelope-actions { animation: intro-text-out 0.2s ease both; }
+
+@keyframes flap-lift {
+  0% { transform: scaleY(1) translateY(0); opacity: 1; }
+  55% { opacity: 1; }
+  85% { opacity: 0; }
+  100% { transform: scaleY(0.06) translateY(-10%); opacity: 0; }
+}
 
 @keyframes seal-release {
   0% { opacity: 1; transform: translate(-50%, -50%) rotate(-7deg); }
@@ -901,5 +925,5 @@ input[type="text"]::placeholder { color: var(--color-muted); }
   .hero-date { animation: none; }
   .can-reveal .reveal .stagger > * { opacity: 1; transform: none; transition: none; }
   .can-reveal .reveal { opacity: 1; transform: none; transition: none; }
-  .opening, .opening .wax-seal, .opening .postmark, .opening .envelope-heading, .opening .envelope-actions { animation: none; }
+  .opening, .opening .wax-seal, .opening .postmark, .opening .envelope-flap, .opening .envelope-heading, .opening .envelope-actions { animation: none; }
 }
