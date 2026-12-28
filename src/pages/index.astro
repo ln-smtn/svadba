@@ -80,7 +80,6 @@ const calendarDays = [...Array(3).fill(null), ...Array.from({ length: 31 }, (_, 
       </button>
       <div class="envelope-actions">
         <p>Нажмите на печать, чтобы открыть приглашение</p>
-        <button type="button" class="open-silent" id="open-silent">Открыть без музыки</button>
       </div>
     </div>
     <script is:inline>
@@ -370,19 +369,17 @@ const calendarDays = [...Array(3).fill(null), ...Array.from({ length: 31 }, (_, 
       if (intro) {
         const page = document.getElementById('invitation-page');
         const openButton = document.getElementById('open-invitation') as HTMLButtonElement;
-        const silentButton = document.getElementById('open-silent') as HTMLButtonElement;
         const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
         intro.hidden = false;
         document.documentElement.classList.add('invitation-closed');
         if (page) page.inert = true;
         intro.focus({ preventScroll: true });
 
-        const open = (withMusic: boolean) => {
+        const open = () => {
           if (intro.classList.contains('opening')) return;
-          if (withMusic) startMusic?.();
+          startMusic?.();
           intro.classList.add('opening');
           openButton.disabled = true;
-          silentButton.disabled = true;
           window.setTimeout(() => {
             intro.hidden = true;
             document.documentElement.classList.remove('invitation-closed');
@@ -392,8 +389,7 @@ const calendarDays = [...Array(3).fill(null), ...Array.from({ length: 31 }, (_, 
             heading?.focus({ preventScroll: true });
           }, reducedMotion ? 0 : 880);
         };
-        openButton.addEventListener('click', () => open(true));
-        silentButton.addEventListener('click', () => open(false));
+        openButton.addEventListener('click', open);
       }
 
       const countdown = document.querySelector<HTMLElement>('[data-countdown]');

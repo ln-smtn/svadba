@@ -785,18 +785,6 @@ input[type="text"]::placeholder { color: var(--color-muted); }
   gap: var(--space-sm);
 }
 .envelope-actions p { font-size: var(--text-md); max-width: 29ch; text-wrap: balance; }
-.open-silent {
-  padding: var(--space-xs) var(--space-sm);
-  border: 0;
-  background: transparent;
-  color: var(--color-muted);
-  font-size: var(--text-sm);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  cursor: pointer;
-}
-.open-silent:hover { color: var(--color-forest); }
-.open-silent:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
 .opening { animation: envelope-exit 0.32s 0.56s ease both; pointer-events: none; }
 .opening .wax-seal { animation: seal-release 0.44s ease both; }
