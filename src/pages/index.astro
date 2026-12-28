@@ -390,7 +390,7 @@ const calendarDays = [...Array(3).fill(null), ...Array.from({ length: 31 }, (_, 
             const heading = document.querySelector<HTMLElement>('.hero .names');
             heading?.setAttribute('tabindex', '-1');
             heading?.focus({ preventScroll: true });
-          }, reducedMotion ? 0 : 440);
+          }, reducedMotion ? 0 : 880);
         };
         openButton.addEventListener('click', () => open(true));
         silentButton.addEventListener('click', () => open(false));

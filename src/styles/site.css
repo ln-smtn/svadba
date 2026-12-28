@@ -772,7 +772,7 @@ input[type="text"]::placeholder { color: var(--color-muted); }
   opacity: 0;
   pointer-events: none;
 }
-.opening .postmark { animation: postmark-stamp 0.22s ease both; }
+.opening .postmark { animation: postmark-stamp 0.44s ease both; }
 @keyframes postmark-stamp {
   0% { opacity: 0; transform: translate(-50%, -50%) scale(1.4) rotate(-8deg); }
   45% { opacity: 0.85; transform: translate(-50%, -50%) scale(0.94) rotate(-8deg); }
@@ -798,10 +798,10 @@ input[type="text"]::placeholder { color: var(--color-muted); }
 .open-silent:hover { color: var(--color-forest); }
 .open-silent:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
-.opening { animation: envelope-exit 0.16s 0.28s ease both; pointer-events: none; }
-.opening .wax-seal { animation: seal-release 0.22s ease both; }
-.opening .envelope-flap { animation: flap-lift 0.35s 0.05s var(--ease-in-out) both; }
-.opening .envelope-heading, .opening .envelope-actions { animation: intro-text-out 0.2s ease both; }
+.opening { animation: envelope-exit 0.32s 0.56s ease both; pointer-events: none; }
+.opening .wax-seal { animation: seal-release 0.44s ease both; }
+.opening .envelope-flap { animation: flap-lift 0.7s 0.1s var(--ease-in-out) both; }
+.opening .envelope-heading, .opening .envelope-actions { animation: intro-text-out 0.4s ease both; }
 
 @keyframes flap-lift {
   0% { transform: scaleY(1) translateY(0); opacity: 1; }
