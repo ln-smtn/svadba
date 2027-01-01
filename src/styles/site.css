@@ -238,6 +238,14 @@ h3 {
   gap: var(--space-lg);
 }
 
+.palette-label {
+  margin: 0 0 var(--space-xs);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
 .swatches {
   list-style: none;
   margin: 0;
@@ -262,12 +270,24 @@ h3 {
   box-shadow: inset 0 0 0 1px var(--color-rule), 0 1px 2px var(--color-rule);
 }
 
-/* main colours are drawn larger than accents: guests should wear mostly milk and green */
+/* main colours are drawn larger than accents: guests should wear mostly beige and green */
 .swatches-main .swatch { width: 5.5rem; height: 5.5rem; }
 .swatches-accent .swatch { width: 3rem; height: 3rem; }
 
+.looks {
+  margin: 0;
+}
 .looks img {
   width: 100%;
+  display: block;
+}
+.looks figcaption {
+  margin-top: var(--space-xs);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  text-align: center;
 }
 
 /* ---------- details ---------- */
@@ -772,7 +792,7 @@ input[type="text"]::placeholder { color: var(--color-muted); }
   opacity: 0;
   pointer-events: none;
 }
-.opening .postmark { animation: postmark-stamp 0.44s ease both; }
+.opening .postmark { animation: postmark-stamp 0.58s ease both; }
 @keyframes postmark-stamp {
   0% { opacity: 0; transform: translate(-50%, -50%) scale(1.4) rotate(-8deg); }
   45% { opacity: 0.85; transform: translate(-50%, -50%) scale(0.94) rotate(-8deg); }
@@ -786,10 +806,10 @@ input[type="text"]::placeholder { color: var(--color-muted); }
 }
 .envelope-actions p { font-size: var(--text-md); max-width: 29ch; text-wrap: balance; }
 
-.opening { animation: envelope-exit 0.32s 0.56s ease both; pointer-events: none; }
-.opening .wax-seal { animation: seal-release 0.44s ease both; }
-.opening .envelope-flap { animation: flap-lift 0.7s 0.1s var(--ease-in-out) both; }
-.opening .envelope-heading, .opening .envelope-actions { animation: intro-text-out 0.4s ease both; }
+.opening { animation: envelope-exit 0.4s 0.75s ease both; pointer-events: none; }
+.opening .wax-seal { animation: seal-release 0.58s ease both; }
+.opening .envelope-flap { animation: flap-lift 0.9s 0.13s var(--ease-in-out) both; }
+.opening .envelope-heading, .opening .envelope-actions { animation: intro-text-out 0.5s ease both; }
 
 @keyframes flap-lift {
   0% { transform: scaleY(1) translateY(0); opacity: 1; }
