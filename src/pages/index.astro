@@ -20,12 +20,13 @@ const program = [
   { time: '23:00', title: 'Окончание вечера', text: 'Спасибо, что разделили этот день с нами!' },
 ];
 
-const drinks = [
-  'Шампанское', 'Безалкогольное шампанское',
+const champagneOptions = ['Шампанское', 'Безалкогольное шампанское', 'Не пью алкоголь'];
+const wines = [
   'Белое сухое вино', 'Белое полусухое вино', 'Белое полусладкое вино',
   'Красное сухое вино', 'Красное полусухое вино', 'Красное полусладкое вино',
-  'Виски', 'Ром', 'Водка', 'Коньяк', 'Не пью алкоголь',
+  'Не пью вино',
 ];
+const spirits = ['Виски', 'Ром', 'Водка', 'Коньяк', 'Не пью крепкое'];
 const dishes = ['Мясо', 'Рыба', 'Птица'];
 
 const mainColors = [
@@ -228,11 +229,29 @@ const calendarDays = [...Array(3).fill(null), ...Array.from({ length: 31 }, (_, 
           </fieldset>
           <div class="if-attending" id="if-attending">
             <fieldset class="field">
-              <legend>Что будете пить? Можно выбрать несколько</legend>
+              <legend>Что будете пить?</legend>
               <div class="choices-grid">
-                {drinks.map((drink, index) => (
-                  <label class="choice" for={`drink-${index}`}>
-                    <input id={`drink-${index}`} type="checkbox" name="alcohol" value={drink} />
+                {champagneOptions.map((drink, index) => (
+                  <label class="choice" for={`drink-champagne-${index}`}>
+                    <input id={`drink-champagne-${index}`} type="radio" name="drink_toast" value={drink} checked={drink === 'Шампанское'} />
+                    <span>{drink}</span>
+                  </label>
+                ))}
+              </div>
+              <p class="field-hint">Вино — выберите один вариант, если будете</p>
+              <div class="choices-grid">
+                {wines.map((drink, index) => (
+                  <label class="choice" for={`drink-wine-${index}`}>
+                    <input id={`drink-wine-${index}`} type="radio" name="drink_wine" value={drink} />
+                    <span>{drink}</span>
+                  </label>
+                ))}
+              </div>
+              <p class="field-hint">Крепкий алкоголь — выберите один вариант, если будете</p>
+              <div class="choices-grid">
+                {spirits.map((drink, index) => (
+                  <label class="choice" for={`drink-spirit-${index}`}>
+                    <input id={`drink-spirit-${index}`} type="radio" name="drink_spirit" value={drink} />
                     <span>{drink}</span>
                   </label>
                 ))}
@@ -482,6 +501,14 @@ const calendarDays = [...Array(3).fill(null), ...Array.from({ length: 31 }, (_, 
         event.preventDefault();
         if (!status) return;
         const data = new FormData(form);
+        // шампанское, вино и крепкий алкоголь выбираются отдельно, но в таблицу уходят одним полем
+        const drinkParts = [
+          ...(data.get('drink_toast') ? [data.get('drink_toast')] : []),
+          ...(data.get('drink_wine') ? [data.get('drink_wine')] : []),
+          ...(data.get('drink_spirit') ? [data.get('drink_spirit')] : []),
+        ].map(String);
+        ['drink_toast', 'drink_wine', 'drink_spirit'].forEach((key) => data.delete(key));
+        if (drinkParts.length) data.append('alcohol', drinkParts.join(', '));
         if (data.get('attendance') === 'К сожалению, не смогу') {
           ['alcohol', 'food', 'with_child', 'child_name', 'child_age'].forEach((key) => data.delete(key));
         }
