@@ -51,7 +51,7 @@ const calendarDays = [...Array(3).fill(null), ...Array.from({ length: 31 }, (_, 
     <meta name="description" content="Приглашение на свадьбу Ивана и Елены, 17 июля 2027, веранда «Дивный лес»" />
     <meta property="og:title" content="Иван и Елена — 17 июля 2027" />
     <meta property="og:description" content="Приглашаем на нашу свадьбу" />
-    <meta property="og:image" content={new URL(photo('ring.jpg'), Astro.site).toString()} />
+    <meta property="og:image" content={`https://ln-smtn.github.io${photo('ring.jpg')}`} />
     <link rel="preload" as="image" href={photo('envelope-sage-paper.webp')} type="image/webp" fetchpriority="high" />
     <link rel="preload" as="image" href={photo('ring.webp')} type="image/webp" fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
