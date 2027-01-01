@@ -264,6 +264,11 @@ h3 {
   text-align: center;
 }
 
+/* phone: caption wraps instead of forcing the 3rd main swatch onto its own row */
+@media (max-width: 30rem) {
+  .swatches li { max-width: 5.5rem; }
+}
+
 .swatch {
   display: block;
   border-radius: 50%;
