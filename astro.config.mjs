@@ -1,8 +1,8 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://ln-smtn.github.io',
-  base: '/svadba',
+  site: 'https://ivanelenalove.ru',
+  base: '/',
   devToolbar: { enabled: false },
   build: { inlineStylesheets: 'always' },
 });
